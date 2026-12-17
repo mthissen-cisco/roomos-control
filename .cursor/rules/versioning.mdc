@@ -1,0 +1,34 @@
+---
+description: Versioning guidelines for projects, pages, documents and any other creation (file naming, version bubble, "old version" folder)
+alwaysApply: true
+---
+
+# Versioning
+
+Apply to every project, page, document or other creation that is saved or updated.
+
+## Name
+
+`<Name>-V<main>.<MM>.<NNN>` — example: `RoomOS-control-V1.12.000.html`
+
+- **Name**: ask the user for the name of the document, project or creation. Known names: this project's page is `RoomOS-control`.
+- **Main version**: start with `V1` for a new creation. Before setting it, check whether a version already exists (in the root folder and in `old version`) and continue from it.
+- **MM**: two-digit number of the month the file is saved (December = `12`).
+- **NNN**: counter `000`–`999`, always three digits. Start at `000`; +1 on every update.
+- Separators: `-` before the main version, `.` between the parts.
+
+## Version bubble
+
+Webpages show the version as a bubble next to the title in the header, e.g. `<span class="ver" id="appVer">V1.12.000</span>`, plus `<meta name="version" content="V1.12.000">`. Both must match the file name.
+
+## Saving an update
+
+1. Check for a folder named `old version` in the project root; create it if missing.
+2. Save the updated creation in the root folder under the next version name.
+3. Move the previous version (if any) into `old version`. Only the current version stays in the root.
+
+In this project, `new-version.ps1` does steps 1–3: run it first (it copies the current page to the next version and moves the old one), then edit the new file.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\new-version.ps1
+```

@@ -1,0 +1,77 @@
+# RoomOS Control – Change log
+
+All changes to the RoomOS Control page (`RoomOS-control-V<main>.<MM>.<NNN>.html`), newest first.
+The current version is in the project folder; all earlier versions are in `old version`.
+
+## V1.12.016 – 16.12.2026
+- **Start here → Login:** Connect and Disconnect are combined into **one button** at the right edge of the Login sub-section.
+  - Not connected: green button **Login**.
+  - Connected: red button **Logout** (ends the session).
+  - Pressing Enter in a field while connected does not log out by mistake.
+
+## V1.12.015 – 16.12.2026
+- **Start here → Login:** the red **Disconnect** button moved down into the button row, on the same line and at the same height as Connect, at the right edge of the Login sub-section.
+
+## V1.12.014 – 16.12.2026
+- **Start here → Login:**
+  - The **Connect** button turns green while the connection is established.
+  - The "Log out" button is now called **Disconnect**, is red, and sits on the right side of the Login sub-section title, next to the session indicator.
+
+## V1.12.013 – 11.12.2026
+- **Redesign following the Apple Design guidelines** (look and feel only; all functions unchanged):
+  - Apple system colors for light and dark (pure black background in dark mode); softer cards with rounded corners and light shadows instead of borders.
+  - System font with tighter letter spacing on large titles; larger section titles.
+  - Title bar stays at the top as a translucent, blurred bar while the page scrolls under it.
+  - Buttons with a soft gray fill, instant press feedback (slight shrink while pressed); iOS-style switches; segmented controls with a raised selection.
+  - Popups (Recent calls, are-you-sure, directory list) appear with a short smooth zoom-in over a blurred, dimmed background.
+  - Respects the system settings for reduced motion, reduced transparency and higher contrast.
+
+## V1.12.012 – 09.12.2026
+- **All sections start folded** every time the page is opened or reloaded. The open/folded state is no longer remembered between visits.
+- Start here (with the Login) has no fold switch and stays open.
+
+## V1.12.011 – 08.12.2026
+- **Make a call → Directory → Recent calls:** the popup now opens every time you choose "Recent calls".
+  - When you are not logged in, the popup tells you to connect first (before, there was only a small message in the Login box).
+  - As the popup opens, the dropdown switches back to the directory used before, so choosing "Recent calls" again always works.
+
+## V1.12.010 – 08.12.2026
+- **Make a call → Directory:** the option "Local" is renamed to **Recent calls**.
+
+## V1.12.009 – 08.12.2026
+- **Make a call → Directory → Local:** opens a popup with the recent calls read from the device (`xCommand CallHistory Recents`, falling back to `CallHistory Get` on older software).
+  - Shows "empty" when there are no recent calls.
+  - Clicking an entry starts a call to it.
+
+## V1.12.008 – 08.12.2026
+- **SpeakerTrack behavior** moved from Camera options to **Camera control**, as its first sub-section. The Camera options section was removed.
+
+## V1.12.007 – 08.12.2026
+- **Desk Pro G2:** the "Group" button sends `xCommand Cameras SpeakerTrack Set Behavior: BestOverview`.
+
+## V1.12.006 – 08.12.2026
+- **Desk Pro G2:** the "Portrait" button sends `xCommand Cameras SpeakerTrack Set Behavior: Desktop`.
+
+## V1.12.005 – 07.12.2026
+- **Start here:** sub-section order is now Be careful !, Graphical Interface, Section Control, Refresh.
+- **Be careful !** has a transparent red background.
+
+## V1.12.004 – 07.12.2026
+- **Start here → Refresh:** transparent green background; the button is renamed from "Refresh" to ".. do it".
+
+## V1.12.003 – 07.12.2026
+- **Login → Password:** the field starts with a closed eye and the password hidden as dots; clicking shows the password and an open eye.
+
+## V1.12.002 – 07.12.2026
+- **Login → Password:** a small eye icon inside the field toggles showing the password.
+
+## V1.12.001 – 07.12.2026
+- **Light / Dark theme toggle** on the right of the title header. Both color themes are now in one page; the separate light page is retired.
+
+## V1.12.000 – 04.12.2026
+First version under the versioning system (version bubble next to the title). It includes the changes made before versioning started:
+- Pin toggle in Start here.
+- Video Input Source with the same look and feel as InCall Video Out Stream.
+- Start here: Refresh at the far right; new sub-section **Be careful !** with **Restart** and **Factory reset** (are-you-sure popups, plus a red CONFIRM popup for factory reset).
+- Section Connection renamed to **Make a call**; the Calling sub-section title removed.
+- Desk Pro G2: Camera options limited to Dynamic, Portrait, Group and Frames.

@@ -1,151 +1,235 @@
-# RoomOS Control – User Manual (Version 1.3)
+# RoomOS Control
 
-RoomOS Control is a web page for operating a Cisco RoomOS codec (Room Bar, Room Kit, Codec Pro, Codec EQ …) directly from your browser. It talks to the codec through the xAPI over a secure WebSocket connection.
+RoomOS Control is a single web page for operating a Cisco RoomOS codec (Room Bar, Room Kit, Codec Pro, Codec EQ, Desk Pro …) directly from your browser. It talks to the codec through the xAPI over a secure WebSocket connection. No installation and no server are needed: you open one HTML file.
 
-The page is a single file, `RoomOS-control-V1.MM.NNN.html` (for example `RoomOS-control-V1.12.001.html`). The version is shown as a bubble next to the title. Older versions are kept in the `old version` folder.
-
-The page has a light theme (white and blue) and a dark theme. Use the **Light / Dark** switch on the right of the title to change it. The page remembers your choice; the first time, it follows the light or dark mode of your operating system.
+| | |
+|---|---|
+| **Current version** | **V1.12.020** (`RoomOS-control-V1.12.020.html`) |
+| **Latest update** | **18 December 2026** – the in-call lamp in *Make a call* now flashes red instead of blue (details in [Latest update](#latest-update)) |
+| **Season edition** | Winter V01 (`season/RoomOS-control-Winter-V01.html`), based on V1.12.020 |
+| **Owner** | mthissen |
+| **GitHub** | https://github.com/mthissen-cisco/roomos-control |
 
 ---
 
-## 1. Before you start
+## Contents
+
+1. [Project files and folders](#1-project-files-and-folders)
+2. [Versioning and saving updates](#2-versioning-and-saving-updates)
+3. [Before you start](#3-before-you-start)
+4. [General handling](#4-general-handling)
+5. [Start here](#5-start-here)
+6. [Make a call](#6-make-a-call)
+7. [xAPI Monitor](#7-xapi-monitor)
+8. [IO Sources](#8-io-sources)
+9. [Video Input Source](#9-video-input-source)
+10. [Monitor Roles](#10-monitor-roles)
+11. [InCall Video Out Stream](#11-incall-video-out-stream)
+12. [Camera Control](#12-camera-control)
+13. [Selfview (popup)](#13-selfview-popup)
+14. [Pop out: sections in their own window](#14-pop-out-sections-in-their-own-window)
+15. [Appearance and the winter edition](#15-appearance-and-the-winter-edition)
+16. [Upload to GitHub: `**hochladen`](#16-upload-to-github-hochladen)
+17. [Troubleshooting](#17-troubleshooting)
+18. [Latest update](#latest-update)
+
+---
+
+## 1. Project files and folders
+
+```
+multi matrix helper
+├── README.md                          this file (user manual)
+├── RoomOS-control-V1.12.020.html      the current page: the only version in the root folder
+├── old version/                       all earlier versions of the page (V1.12.000 … V1.12.019)
+├── document store/
+│   └── change log.md                  every change, version by version
+├── season/
+│   └── RoomOS-control-Winter-V01.html winter edition (separate from the normal versioning)
+├── new-version.ps1                    saves an update under the next version number
+├── sync-github.ps1                    uploads the folder to GitHub (used by **hochladen)
+├── .cursor/rules/                     project rules: versioning.mdc, github-sync.mdc
+├── RoomOS-Control-User-Manual.docx    Word version of the manual (older, from 26 Nov 2026, not updated)
+├── roomos-control-v1.2.zip            package of the earlier version 1.2 (26 Nov 2026)
+├── test-codec-login.ps1               PowerShell test that checks why a codec login fails
+└── matrix-helper.js                   separate RoomOS macro for the touch panel (not used by the page)
+```
+
+- **Open the page:** double-click `RoomOS-control-V1.12.020.html` (or drag it into Edge or Chrome).
+- **Everything that changed** is listed in `document store/change log.md`.
+- The Word manual and the zip are earlier deliverables. This README is the up-to-date manual.
+
+---
+
+## 2. Versioning and saving updates
+
+File names follow `RoomOS-control-V<main>.<MM>.<NNN>.html`, for example `RoomOS-control-V1.12.020.html`:
+
+- **V1** – main version.
+- **MM** – month in which the file was saved (12 = December).
+- **NNN** – counter 000 to 999, plus 1 on every update.
+
+The version is shown as a **bubble next to the page title** and in the `version` meta tag of the page; both always match the file name.
+
+**Saving an update:** run `new-version.ps1` first. It copies the current page to the next version number and moves the previous version into `old version`. Then the new file is edited. Only the current version stays in the root folder.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\new-version.ps1
+```
+
+**Season editions** (for example *Winter V01*) are kept in the `season` folder. They are not counted in the normal versioning and never appear in the root folder.
+
+---
+
+## 3. Before you start
 
 1. **Network:** your computer must reach the codec's IP address (HTTPS, port 443).
-2. **Account:** you need a user on the codec with admin rights.
+2. **Account:** you need a user on the codec with admin rights (Admin or Integrator).
 3. **Certificate:** most codecs use a self-signed certificate. The browser refuses the connection until you accept it once:
-   - Open `https://<codec-ip>/` in the **same browser** (Edge or Chrome) you will use for the page.
+   - Open `https://<codec-ip>/` in the **same browser** (Edge or Chrome) you use for the page.
    - Click *Advanced* → *Continue to …*.
-   - The page also shows an **Accept certificate** button when the connection fails, which opens this tab for you.
+   - When the connection fails, the page shows an **Accept certificate** button that does this for you.
 4. **Open the page:** double-click the HTML file, or drag it into the browser.
 
 > Tip: Cursor's built-in browser cannot accept self-signed certificates. Use Edge or Chrome.
 
 ---
 
-## 2. General handling
+## 4. General handling
 
-- **Sections:** the page is split into sections. The default order is Start here, Connection, xAPI Monitor, IO Sources, Video Input Source, Monitor Roles, InCall Video Out Stream and Camera Control. Selfview opens as a popup from Camera Control (see section 12).
-- **Fold / unfold:** the switch next to a section title hides or shows its content. The page remembers which sections are open. *InCall Video Out Stream* always starts folded.
-- **Reorder:** drag a section by the **☰** handle in front of its title and drop it where you want it. With the keyboard, focus the handle and use the arrow keys ↑ / ↓. Your order is remembered in the browser.
-- **Instant apply:** almost every change (dropdowns, switches, drag & drop) is sent to the codec immediately. There is no separate "Save".
-- **Touch screens:** wherever drag & drop is used, you can also tap the item first and then tap the target.
+- **Sections:** the page is split into sections. The default order is *Start here, Make a call, xAPI Monitor, IO Sources, Video Input Source, Monitor Roles, InCall Video Out Stream* and *Camera Control*. Selfview opens as a popup (see section 13).
+- **All sections start folded** (except *Start here*) every time the page is opened or reloaded. The open/folded state is not remembered.
+- **Fold / Unfold:** the **Fold** / **Unfold** button in a section header hides or shows its content. The label shows what the next click does. *Start here* has no fold button and always stays open.
+- **Pop out:** every section except *Start here* also has a **Pop out** button (see section 14).
+- **Reorder:** drag a section by the **☰** handle in front of its title and drop it where you want it. With the keyboard, focus the handle and use ↑ / ↓. Your order is remembered in the browser. **Reset section order** (in *Start here*) restores the default order.
+- **Instant apply:** almost every change (dropdowns, switches, drag and drop) is sent to the codec immediately. There is no separate "Save". Exceptions are marked in the sections below (for example *Video Input Source* waits for **Send command**).
+- **Touch screens:** wherever drag and drop is used, you can also tap the item first and then tap the target.
+- **Demo mode:** tick *Demo mode* in the login to try everything without a codec. Nothing is sent; the xAPI Monitor shows the commands as *demo*.
 
 ---
 
-## 3. Start here
+## 5. Start here
 
-The **Pin** switch next to the title keeps *Start here* at the top of the window while you scroll (the label then reads **Pinned**). The other sections scroll underneath it. Switch it off and *Start here* scrolls with the page again. The setting is remembered.
+The **Pin** switch next to the title keeps *Start here* at the top of the window while you scroll (the label then reads **Pinned**). The other sections scroll underneath it. The setting is remembered. *(In the winter edition a **Snow** switch sits next to the title as well, see section 15.)*
 
 ### Login
-
-The Login box sits at the top of *Start here*.
 
 | Field | Meaning |
 |---|---|
 | Device address | IP address or host name of the codec |
-| User / Password | Codec account. The password is never stored or logged. |
+| User / Password | Codec account. The password is never stored or logged. The small **eye** inside the field shows (open eye) or hides (closed eye) the password; it starts hidden. |
 | Protocol | `wss (encrypted)` – recommended. `ws (unencrypted)` only if the codec allows it. |
-| Demo mode | Try the page without a codec. Nothing is sent. |
+| Demo mode | Try the page without a codec. |
 
-Click **Connect**. The two lamps next to "Login" show the session state: while a session is active they light up light green in turn, like a signal panel. Without a session both lamps are grey. **Log out** ends the session.
+**One button for login and logout**, at the right edge of the Login box:
 
-The line at the bottom of the Login box is the status line of the whole page: it shows the connection state ("Connected …" / "Not connected.") and the result of every action.
+- **green "Login"** – you are not connected. Click it to connect.
+- **red "Logout"** – you are connected. Click it to end the session.
 
-### Tools
+Pressing Enter in a field logs you in; while you are connected it does nothing, so you cannot log out by accident. When the connection fails because of the certificate, an **Accept certificate** button appears to the left of the Login button.
 
-Below the Login box are three boxes side by side:
+The two **lamps** next to "Login" show the session state: while a session is active they light up light green in turn. Without a session both lamps are grey. The line at the bottom of the Login box is the status line of the whole page: it shows the connection state and the result of every action.
+
+### Four boxes
+
+Below the Login box are four boxes in one row:
 
 | Box | Button | What it does |
 |---|---|---|
-| Refresh | Refresh | Reloads all data from the codec without logging in again |
-| Graphical Interface | Open Terminal | Starts an SSH session to the codec in MobaXterm (via an `ssh://` link). Type the password in the terminal. SSH must be enabled on the codec. |
-| Graphical Interface | Device Web GUI | Opens the web interface of the codec in a new browser window. Log in there with your codec account. Before you connect, it uses the address in the *Device address* field. |
-| Section Control | Reset section order | Puts all sections back in their default order |
-| Section Control | Collapse all / Expand all | Folds or unfolds every section at once |
+| **Be careful !** (red) | Restart | Restarts the device. A small popup asks **Are you sure?** with *Yes / No*. The connection drops; log in again when the device is back. |
+| | Factory reset | After *Yes*, a second dark red popup warns that all data will be lost and the device returns to factory settings. Only the black **CONFIRM** button sends the reset (`xCommand SystemUnit FactoryReset Confirm: Yes`); **Cancel** stops. |
+| **Graphical Interface** | Open Terminal | Starts an SSH session to the codec in MobaXterm (via an `ssh://` link). Type the password in the terminal. SSH must be enabled on the codec. |
+| | Device Web GUI | Opens the web interface of the codec in a new browser window. Log in there with your codec account. Before you connect, it uses the address in the *Device address* field. |
+| **Section Control** | Reset section order | Puts all sections back in their default order. |
+| | Collapse all / Expand all | Folds or unfolds every section at once (sections that are popped out are skipped). |
+| **Refresh** (green) | .. do it | Reloads all data from the codec without logging in again. |
 
 Messages from these buttons appear in the small status box underneath.
 
 ---
 
-## 4. Connection
+## 6. Make a call
 
-The fold switch next to the title hides *Calling*. The login is in *Start here* (see section 3).
-
-### Calling
-
-The two lamps next to "Calling" show the call state: while a call is active they light up blue in turn ("In call"); without a call both are grey ("No call"). The buttons (Dial, Disconnect, microphone, share source and Share content) sit in their own box, and the call status ("Connected: **_name_**") in a box below it.
+The two lamps in the header show the call state: while a call is active they flash **red** ("In call"); without a call both are grey ("No call").
 
 1. Type a SIP address or number into **Address or name** and click **Dial**.
 2. **Directory search:** type at least two letters of a name. A list with matching entries from the codec's directory appears.
-   - Choose the **organisation directory** or **Local** in the *Directory* dropdown. After login, the first entry shows the name of the Webex organisation the device is registered to (taken from its SIP address, e.g. `room@acme.rooms.webex.com` → *acme*). Without Webex registration it shows *Corporate*.
+   - The **Directory** dropdown has two choices. After login, the first entry shows the name of the Webex organisation the device is registered to (taken from its SIP address, e.g. `room@acme.rooms.webex.com` → *acme*); without Webex registration it shows *Corporate*. The second entry is **Recent calls**.
    - Pick an entry with the mouse, or with ↑ / ↓ and Enter. Escape closes the list.
    - The field shows the **name**; the number is dialled in the background (hover to see it).
-3. **Bandwidth:** call rate, *Default (device)* uses the codec setting.
-4. During a call the **Disconnect** button appears, and the line below shows the call status.
-5. **Microphone button** (dark button with a microphone icon) mutes and unmutes the microphones of the device:
+3. **Recent calls:** choosing **Recent calls** in the *Directory* dropdown opens a popup with the calls stored on the device (direction, name or address, time).
+   - Click an entry to call it straight away.
+   - **Reload** reads the list from the device again; **Close** closes the popup. If there are no calls, the popup says *empty*.
+   - If you are not connected, the popup tells you to connect first. After closing it, the dropdown shows the previous directory, so you can choose *Recent calls* again at any time.
+4. **Bandwidth:** call rate; *Default (device)* uses the codec setting.
+5. During a call the red **Disconnect** button appears, and the line below shows the call status. A **Selfview** button opens the Selfview popup.
+6. **Microphone button** (dark button with a microphone icon) mutes and unmutes the microphones of the device:
    - **green microphone** – microphones on; click to mute,
    - **red crossed-out microphone** – muted; click to unmute,
    - **light grey microphone** – no active call; the button is not available.
    A mute on the touch panel or remote control is shown here too.
-6. **Share content** (only during a call): choose a source in the dropdown and click **Share content**. The dropdown lists only sources that are connected right now. Click the button again to stop sharing. Sharing started on the touch panel is shown here too.
+7. **Share content** (only during a call): choose a source in the dropdown and click **Share content**. The dropdown lists only sources that are connected right now. Click the button again to stop sharing. Sharing started on the touch panel is shown here too.
 
 ---
 
-## 5. xAPI Monitor
+## 7. xAPI Monitor
 
 Shows, in CLI syntax, every xAPI call the page sends and every change the codec reports. Useful for learning the xAPI or for building macros.
 
-- **→** sent by this page, **←** reported by the codec, **✓** answered, **✗** error (with response time).
+- **→** sent by this page, **←** reported by the codec, **✓** answered, **✗** error (with response time). The password is never shown.
 - **Filters:** Commands, Configuration, Status reads.
-- **Feedback: Off / On** – when **On** (green), the codec reports *every* change: touch panel, buttons, cables, calls, volume … When **Off** (dark), the codec is told to stop sending it.
+- **Feedback: Off / On** – when **On** (green), the codec reports *every* change: touch panel, buttons, cables, calls, volume … When **Off**, the codec is told to stop sending it.
 - **Pause** stops the list from scrolling, **Clear** empties it, **Copy** copies it to the clipboard.
-- **Pop out** turns the monitor into a floating window that stays visible while you scroll:
+- **Float** turns the monitor into a floating window inside the page that stays visible while you scroll:
   - **Move:** drag its title bar. The window always stays inside the browser window.
   - **Resize:** drag its lower right corner. The log grows with the window.
   - **Reset:** double-click the title to put it back in the lower right corner.
-  - Position and size are remembered for the next Pop out. **Dock** puts the monitor back into the page.
+  - Position and size are remembered. **Dock** puts the monitor back into the page.
+
+> *Float* keeps the monitor inside the page. **Pop out** (header button, section 14) opens it in its own browser window.
 
 ---
 
-## 6. IO Sources
+## 8. IO Sources
 
 Overview of the codec's inputs and outputs.
 
 - **Inputs:** connector, type and connection status.
 - **Outputs:** connector, type/resolution and **Monitor role**. Choosing a role in the dropdown sets it on the codec immediately.
-- **Active only** switch: off = only connected inputs/outputs, on = all.
+- **Active only** switches (one for inputs, one for outputs): off = only connected inputs/outputs, on = all.
+- **Pop out** opens a live copy of this section in a new window; the section also stays in the main window (see section 14).
 
 ---
 
-## 7. Video Input Source
+## 9. Video Input Source
 
-Sets the main video source with `xCommand Video Input SetMainVideoSource`, at any time (also outside a call). The section follows the parameters of the command:
+Sets the main video source with `xCommand Video Input SetMainVideoSource`, at any time (also outside a call). **Nothing is sent until you click Send command.**
 
-1. **ConnectorId / SourceId:** choose how the input is identified – by the physical connector, or by the logical source. With *SourceId*, **AirPlay** and **Miracast** are offered as well.
-2. **Inputs:** click the inputs in the order you want them. The number on a button shows its position; **1** is the main picture. Click again to remove it. Up to four inputs can be combined. The dot shows whether the input is connected.
-3. **Layout:** *Equal* (same-sized images, at most four), *PIP* (picture in picture, exactly two inputs) or *Prominent* (the first input large, the others smaller below). *– not sent –* leaves the parameter out.
-4. **PIPPosition** (LowerLeft, LowerRight, UpperLeft, UpperRight) and **PIPSize** (Auto, Large) for a composed picture, or *– not sent –*.
+1. **Identify by:** *ConnectorId* (the physical connector) or *SourceId* (the logical source). With *SourceId*, **AirPlay** and **Miracast** are offered as well.
+2. **Inputs** (list below the preview): click an input to put it into the next free slot; click it again to remove it. You can also drag an input onto a slot or onto the preview, and drag a filled slot onto another slot to swap them. Up to four inputs can be combined. **Slot 1 is the main picture.** The dot shows whether an input is connected.
+3. **Layout:** *Equal* (same-sized images, at most four), *PIP* (picture in picture, exactly two inputs) or *Prominent* (the first input large, the others smaller). With no layout chosen, the layout is not sent and the codec keeps its current one (the preview then shows Equal). The preview shows the result.
+4. **PIP position** (lower left, lower right, upper left, upper right) and **PIP size** (Auto, Large) for a composed picture, or *– not sent –* to leave the parameter out. In PIP layout you can also drag the small picture or click a corner of the preview.
 5. The line below shows the command in CLI syntax. **Send command** sends it; **Clear selection** removes all chosen inputs.
 
-The last line shows the current main video source reported by the codec (`xStatus Video Input MainVideoSource`); it also updates when the source is changed elsewhere.
+The last line shows the current main video source reported by the codec; it also updates when the source is changed elsewhere.
 
 ---
 
-## 8. Monitor Roles
+## 10. Monitor Roles
 
 A picture of all screens (outputs) with their role and routed source.
 
-- **Set a role:** click a role button directly on the monitor (First, Second, Third, PresentationOnly, Recorder, Auto …). Screens with the same role show the same picture.
-- **Route a source:** drag a source from **Sources** onto the picture area of a monitor.
+- **Set a role:** click a role button directly on the monitor (First, Second, Third, PresentationOnly, Recorder, Auto …). Screens with the same role show the same picture. Which roles are offered depends on the device (for example Room Bar: Auto, Single, Dual, DualPresentationOnly; Codec Pro, Codec EQ and Room Kit EQ also Triple and TriplePresentationOnly).
+- **Route a source:** drag a source from **Sources** onto the picture area of a monitor (on touch screens: tap the source, then tap the monitor).
 - **Clear source:** removes the routed source from that output again.
 
 ---
 
-## 9. InCall Video Out Stream
+## 11. InCall Video Out Stream
 
 *Only visible while the codec is in a call.*
 
-Defines the main video sent to the far end.
+Defines the main video sent to the far end. Every change is sent straight away.
 
 1. Choose a **Layout**: *Equal*, *PIP* or *Prominent*.
 2. Drag sources onto the **slots** (up to four; PIP uses two). Slot 1 is the main picture.
@@ -157,26 +241,13 @@ Defines the main video sent to the far end.
 
 ---
 
-## 10. Camera Control
+## 12. Camera Control
 
-The section starts with the **SpeakerTrack behavior** box (see section 11), followed by one card per camera:
+The section starts with the **SpeakerTrack behavior** box, followed by one card per camera and a **Presets** card.
 
-- **▲ ▼ ◀ ▶** – hold the button to pan/tilt; release to stop.
-- **⌂** – home position (Pan 0, Tilt 0, Zoom 0).
-- **Zoom + / Zoom –** – hold to zoom.
-- **Camera presets** (small buttons on the card): click a number to recall, double-click to reset, click **+** to store the current position in a free preset.
+### SpeakerTrack behavior
 
-**Presets** card (whole device, IDs 1–35):
-
-- Colours: grey = empty, yellow = stored, green = selected.
-- Click a number to recall, double-click to reset (you are asked to confirm).
-- **Store current position:** choose camera and preset number, then click **Set Preset**.
-
----
-
-## 11. SpeakerTrack behavior (in Camera Control)
-
-The **SpeakerTrack behavior** box at the top of Camera Control shows one button for each camera behavior the connected device supports. The page asks the codec which behaviors it accepts; if the codec does not tell, it uses the list for the product:
+The box shows one button for each camera behavior the connected device supports. The page asks the codec which behaviors it accepts; if the codec does not tell, it uses the list for the product:
 
 | Device | Behaviors |
 |---|---|
@@ -187,44 +258,123 @@ The **SpeakerTrack behavior** box at the top of Camera Control shows one button 
 
 - **Click a behavior** to activate it on the device. The active behavior is highlighted, also when it is changed on the touch panel. Hover a button for a short description.
 - **Reset to default (…)** activates the default behavior of the device (`Cameras SpeakerTrack DefaultBehavior`; *Auto* means Best overview). The button shows which behavior it will set.
-- **Selfview** opens the Selfview popup (see section 12).
+- **Selfview** opens the Selfview popup (see section 13).
 - The line below shows the active behavior and whether SpeakerTrack is available. Automatic framing only works when SpeakerTrack is available.
+
+### Camera cards
+
+- **▲ ▼ ◀ ▶** – hold the button to pan/tilt; release to stop.
+- **⌂** – home position (Pan 0, Tilt 0, Zoom 0).
+- **Zoom + / Zoom –** – hold to zoom.
+- **Camera presets** (small buttons on the card): click a number to recall, double-click to reset, click **+** to store the current position in a free preset.
+
+### Presets card (whole device, IDs 1–35)
+
+- Colours: grey = empty, yellow = stored, green = selected.
+- Click a number to recall, double-click to reset (you are asked to confirm).
+- **Store current position:** choose camera and preset number, then click **Set Preset**. If the preset is already stored you are asked before it is overwritten.
 
 ---
 
-## 12. Selfview (popup)
+## 13. Selfview (popup)
 
-Open it with **Selfview** in the SpeakerTrack behavior box of Camera Control. Close it with **Close**, the Esc key, or a click outside the popup.
+Open it with **Selfview** in the SpeakerTrack behavior box (or in *Make a call* during a call). Close it with **Close**, the Esc key, or a click outside the popup. The popup can be dragged by its title bar.
 
 - **Selfview** switch: on/off.
 - **Fullscreen** switch: on/off.
 - **Monitor role:** on which screen selfview appears. Only roles the device supports are listed. Roles that no connected monitor uses are dimmed and marked *(no monitor)*; selfview would not be visible there, and the page warns you if you choose one.
 - **PIP position:** where the small picture sits.
-- **Drag & drop:** drag the selfview tile in the preview to any of the nine positions, onto the centre for fullscreen, or onto a role button.
+- **Drag and drop:** drag the selfview tile in the preview to any of the nine positions, onto the centre for fullscreen, or onto a role button.
+- **Preset:** buttons 1 to 8 recall the camera presets of the device.
 - **Apply** sends the current settings again.
 - The status line at the bottom of the popup shows the result of each change.
 
 ---
 
-## 13. Troubleshooting
+## 14. Pop out: sections in their own window
 
-| Problem | Likely cause / fix |
-|---|---|
-| Connect fails, or browser shows `ERR_FAILED` / certificate error | Accept the codec certificate first (see section 1) in the same browser. |
-| "Login failed" | Wrong user/password, or user has no admin rights. |
-| InCall Video Out Stream section missing | It is only shown during an active call. |
-| Share content button missing | It is only shown during an active call. |
-| Share content dropdown says "No active source" | No input is connected right now. Connect a laptop or other source. |
-| Selfview not visible on a screen | The chosen monitor role is not used by any connected monitor. Choose a role that is not dimmed. |
-| Camera behavior button does nothing | SpeakerTrack is not available (check `xConfiguration Cameras SpeakerTrack Mode`), or the codec software does not support this behavior; the status line shows the codec's reason. |
-| Open Terminal does nothing | MobaXterm is not installed or not registered for `ssh://` links, or SSH is disabled on the codec. |
-| Device Web GUI shows a certificate warning | Accept the codec certificate (see section 1). |
-| xAPI Monitor stays empty | Check the filters, Pause, and switch **Feedback** on to see codec changes. |
-| Send command is greyed out in Video Input Source | No input chosen, or layout *PIP* with more or fewer than two inputs. |
-| Section order messed up | Start here → **Reset section order**. |
+Every section except *Start here* has a **Pop out** button in its header, next to **Fold / Unfold**. Use it to put a section on a second monitor, for example the xAPI Monitor next to Camera Control.
+
+- **Moves the section:** the content moves into a new browser window and stays fully usable there (buttons, drag and drop, camera controls, the xAPI log). It uses the same login, so no second login is needed.
+- **In the main window:** the header stays, with a note that the section is open in a separate window. The button now reads **Bring back**. The **Fold** button is greyed out.
+- **Bring back** (or closing the window) returns the content to the page and restores the fold state it had before.
+- The window follows the **Light / Dark** setting.
+- **IO Sources** is different: it opens a *live copy*; the section stays visible in the main window as well.
+- The first time, the browser may block the new window. Allow pop-ups for the page.
+- **Limits:** the Recent calls list, the Selfview popup and the Restart / Factory reset confirmations still open in the main window. Keep the main window at least partly visible, because the page's code runs there.
 
 ---
 
-| Owner | Version | Last update |
+## 15. Appearance and the winter edition
+
+- **Light / Dark:** use the **Light / Dark** switch on the right of the title. The page remembers your choice; the first time, it follows the light or dark mode of your operating system.
+- **Design:** the page follows Apple's design guidelines: soft cards, a translucent title bar that stays at the top while you scroll, instant press feedback on buttons and iOS-style switches. It respects the Windows settings for fewer animations, less transparency and higher contrast.
+- **Winter edition:** `season/RoomOS-control-Winter-V01.html` is the same page in an icy winter look (a snowflake before the title, a blue sky in light mode, a deep blue night in dark mode). The small **Snow** switch next to the *Start here* title lets snowflakes fall slowly down the page; switch it off again to stop them. The setting is remembered. The winter edition is based on V1.12.020 and is not updated with the normal page automatically.
+
+---
+
+## 16. Upload to GitHub: `**hochladen`
+
+The project folder is connected to https://github.com/mthissen-cisco/roomos-control (branch `main`).
+
+- **Trigger:** write **`**hochladen`** in the Cursor chat of this project. The assistant then runs `sync-github.ps1`: it checks that the folder is the right repository, scans changed files for passwords or keys, commits everything (including the `season` folder), pushes to GitHub and refreshes the separate clone in `C:\Users\mthissen\GitHub\roomos-control`.
+- **Options:** `**hochladen <text>` uses your text as the commit message. `**hochladen dry` only shows what would be uploaded.
+- **Approval:** the push goes straight to `main`, so Cursor may ask you to approve it.
+- **The repository is public.** Never put passwords, tokens or keys into this folder.
+
+---
+
+## 17. Troubleshooting
+
+| Problem | Likely cause / fix |
+|---|---|
+| Login fails, or browser shows `ERR_FAILED` / certificate error | Accept the codec certificate first (see section 3) in the same browser, or use the **Accept certificate** button. |
+| "Login refused" | Wrong user/password, or the user has no Admin or Integrator role. After several wrong attempts the account is locked for a while. |
+| The button says **Logout**, but I want to log in again | Click **Logout** first, then **Login**. |
+| InCall Video Out Stream section missing | It is only shown during an active call. |
+| Share content button missing | It is only shown during an active call. |
+| Share content dropdown says "No active source" | No input is connected right now. Connect a laptop or other source. |
+| Recent calls popup says to connect first | You are not logged in. Log in, then choose *Recent calls* again. |
+| Selfview not visible on a screen | The chosen monitor role is not used by any connected monitor. Choose a role that is not dimmed. |
+| Camera behavior button does nothing | SpeakerTrack is not available (check `xConfiguration Cameras SpeakerTrack Mode`), or the codec software does not support this behavior; the status line shows the codec's reason. |
+| Open Terminal does nothing | MobaXterm is not installed or not registered for `ssh://` links, or SSH is disabled on the codec. |
+| Device Web GUI shows a certificate warning | Accept the codec certificate (see section 3). |
+| xAPI Monitor stays empty | Check the filters and Pause, and switch **Feedback** on to see codec changes. |
+| Send command is greyed out in Video Input Source | No input chosen, or layout *PIP* with more or fewer than two inputs. |
+| Pop out does nothing | The browser blocked the new window. Allow pop-ups for the page. |
+| A popped-out section is gone | Press **Bring back** in its header, or close its window. |
+| Section order messed up | *Start here* → **Reset section order**. |
+| `**hochladen` stops with "possible credentials" | A changed file contains something that looks like a password or key. Remove it, then try again. |
+
+---
+
+## Latest update
+
+**V1.12.020 – 18 December 2026**
+
+- **Make a call:** the flashing lamp during a call is now **red** instead of blue.
+- **README:** this manual was rewritten for the current page and the project (new section names, Login/Logout button, Pop out and Fold buttons, Recent calls, winter edition, folders, versioning and the `**hochladen` upload).
+
+**Recent changes** (full list: `document store/change log.md`)
+
+| Version | Date | Change |
 |---|---|---|
-| mthissen | 1.3 | 26 November 2026 |
+| V1.12.020 | 18.12.2026 | Red in-call lamp |
+| V1.12.019 | 17.12.2026 | Pop out and Fold / Unfold buttons for all sections except Start here; xAPI Monitor button renamed **Float** |
+| V1.12.018 | 17.12.2026 | IO Sources: separate Fold / Unfold and Pop out buttons |
+| V1.12.017 | 17.12.2026 | IO Sources opens in a live-copy window (test) |
+| V1.12.016 | 16.12.2026 | Connect and Disconnect combined into one green Login / red Logout button |
+| V1.12.014–015 | 16.12.2026 | Connect button green when connected; red Disconnect button placed in the Login row |
+| V1.12.013 | 11.12.2026 | Redesign following the Apple design guidelines |
+| V1.12.012 | 09.12.2026 | All sections start folded |
+| V1.12.009–011 | 08.12.2026 | Recent calls popup in Make a call |
+| V1.12.008 | 08.12.2026 | SpeakerTrack behavior moved into Camera Control |
+| V1.12.006–007 | 08.12.2026 | Desk Pro G2: Portrait sends `Desktop`, Group sends `BestOverview` |
+| V1.12.001–005 | 07.12.2026 | Light / Dark theme, password eye, new order and colours in Start here |
+| V1.12.000 | 04.12.2026 | Versioning system and version bubble; Pin, Be careful !, Make a call rename |
+
+---
+
+| Owner | Page version | README updated |
+|---|---|---|
+| mthissen | V1.12.020 | 18 December 2026 |

@@ -6,6 +6,7 @@ The current version is in the project folder; all earlier versions are in `old v
 Season editions (separate from this numbering) are in the `season` folder: `RoomOS-control-Winter-V01.html` (winter theme with a snowfall toggle in Start here, based on V1.12.020).
 
 ## Documents – 18.12.2026
+- **README.md was rewritten completely** for V1.12.020 (it was still the manual of version 1.3 from 26.11.2026): new section names and buttons, Login / Logout, Pop out and Fold / Unfold, Recent calls, the new Video Input Source, Selfview presets, project folders, versioning, winter edition, the `**hochladen` upload, updated troubleshooting, and a "Latest update" section with the page version and date.
 - The user manual was renamed from `USER-MANUAL.md` (in `document store`) to **`README.md`** and moved to the root of the project folder.
 
 ## V1.12.020 – 18.12.2026

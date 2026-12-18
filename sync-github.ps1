@@ -65,6 +65,6 @@ $short = Invoke-Git rev-parse --short HEAD
 
 # 5) refresh the separate clone (best effort)
 if (Test-Path -LiteralPath (Join-Path $clone '.git')) {
-  try { $null = & git.exe -C $clone pull --ff-only origin main 2>&1; "Separate clone updated: $clone" }
-  catch { "Separate clone not updated: $($_.Exception.Message)" }
+  $old = $ErrorActionPreference; $ErrorActionPreference = 'Continue'; $null = & git.exe -C $clone pull --ff-only origin main 2>&1; $pc = $LASTEXITCODE; $ErrorActionPreference = $old; if ($pc -eq 0) { "Separate clone updated: $clone" } else { "Separate clone not updated (pull exit code $pc)" }
+
 }

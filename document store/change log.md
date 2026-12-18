@@ -3,6 +3,33 @@
 All changes to the RoomOS Control page (`RoomOS-control-V<main>.<MM>.<NNN>.html`), newest first.
 The current version is in the project folder; all earlier versions are in `old version`.
 
+Season editions (separate from this numbering) are in the `season` folder: `RoomOS-control-Winter-V01.html` (winter theme with a snowfall toggle in Start here, based on V1.12.020).
+
+## V1.12.020 – 18.12.2026
+- **Make a call → in-call indicator:** the flashing lamp during a call is now red instead of blue.
+
+## V1.12.019 – 17.12.2026
+- **Pop out and Fold / Unfold buttons for all sections except Start here:** Make a call, xAPI Monitor, Video Input Source, Monitor Roles, InCall Video Out Stream and Camera Control now have the same two buttons as IO Sources (the fold switch is replaced by the Fold / Unfold button).
+  - **Pop out** moves the section's content into a new browser window. It stays fully usable there (buttons, drag and drop, camera controls, the xAPI log), on the same login.
+  - While a section is out, its header stays in the main window with a note and a **Bring back** button; closing the window brings the content back too. The fold state from before is restored.
+  - The window follows the Light / Dark theme.
+  - IO Sources keeps its live copy (the section stays visible in the main window as well).
+- **xAPI Monitor:** its in-page button "Pop out" (floating window inside the page) is renamed **Float**, to avoid confusion with the new Pop out.
+
+## V1.12.018 – 17.12.2026
+- **IO Sources:** the two functions are now separate buttons in the section header.
+  - **Fold / Unfold** (replaces the switch): only folds or unfolds the section. It no longer opens a window.
+  - **Pop out:** only opens the section in a new browser window (live copy, as in V1.12.017). Folding the section does not close the window.
+- "Collapse all / Expand all" also works with the new Fold / Unfold button.
+
+## V1.12.017 – 17.12.2026
+- **IO Sources (test):** unfolding the section with its switch also opens it in a **new browser window**.
+  - The window is a live copy of the section (Inputs and Outputs tables) and uses the existing login, so no second login is needed.
+  - The "Active only / Show all" switches and the monitor role dropdowns work in the new window too.
+  - The window follows the Light / Dark theme, and closes when the section is folded or the page is closed.
+  - "Expand all" does not open the window; only a click on the section's own switch does.
+  - If the browser blocks the window, a message asks to allow pop-ups for the page.
+
 ## V1.12.016 – 16.12.2026
 - **Start here → Login:** Connect and Disconnect are combined into **one button** at the right edge of the Login sub-section.
   - Not connected: green button **Login**.

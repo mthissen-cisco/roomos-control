@@ -1,12 +1,12 @@
-# Saves the current RoomOS Control pages (and .exe, if present) under the next version name:
+﻿# Saves the current RoomOS Control pages (and .exe, if present) under the next version name:
 #   RoomOS-control-V1.<month>.<counter>.html   e.g. RoomOS-control-V1.12.000.html
 # The counter (000-999) goes up by one on every run; the month is the month of saving.
-# The previous version is moved to the "old version" folder (created if missing).
+# The previous version is moved to the "old HTML files" folder (created if missing).
 param([string]$Main = 'V1')
 $ErrorActionPreference = 'Stop'
 
 $dir  = $PSScriptRoot
-$arch = Join-Path $dir 'old version'
+$arch = Join-Path $dir 'old HTML files'
 $base = 'RoomOS-control'
 $rx   = "^$([regex]::Escape($base))(-light)?-$Main\.(\d{2})\.(\d{3})\.(html|exe)$"
 $utf8 = New-Object System.Text.UTF8Encoding($false)

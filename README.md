@@ -1,4 +1,4 @@
-# RoomOS Control
+﻿# RoomOS Control
 
 RoomOS Control is a single web page for operating a Cisco RoomOS codec (Room Bar, Room Kit, Codec Pro, Codec EQ, Desk Pro …) directly from your browser. It talks to the codec through the xAPI over a secure WebSocket connection. No installation and no server are needed: you open one HTML file.
 
@@ -40,24 +40,25 @@ RoomOS Control is a single web page for operating a Cisco RoomOS codec (Room Bar
 ```
 multi matrix helper
 ├── README.md                          this file (user manual)
-├── RoomOS-control-V1.12.020.html      the current page: the only version in the root folder
-├── old version/                       all earlier versions of the page (V1.12.000 … V1.12.019)
+├── RoomOS-control-V1.12.020.html      the current page (only version in the root)
+├── old HTML files/                    earlier versions of the page (HTML)
 ├── document store/
-│   └── change log.md                  every change, version by version
+│   ├── change log.md                  every change, version by version
+│   └── User Manuals/                  the last 5 versions of the Word manual
 ├── season/
-│   └── RoomOS-control-Winter-V01.html winter edition (separate from the normal versioning)
-├── new-version.ps1                    saves an update under the next version number
-├── sync-github.ps1                    uploads the folder to GitHub (used by **hochladen)
-├── .cursor/rules/                     project rules: versioning.mdc, github-sync.mdc
-├── RoomOS-Control-User-Manual.docx    Word version of the manual (older, from 26 Nov 2026, not updated)
-├── roomos-control-v1.2.zip            package of the earlier version 1.2 (26 Nov 2026)
-├── test-codec-login.ps1               PowerShell test that checks why a codec login fails
-└── matrix-helper.js                   separate RoomOS macro for the touch panel (not used by the page)
+│   └── RoomOS-control-Winter-V01.html winter edition
+├── new-version.ps1                    saves an update under the next version
+├── sync-github.ps1                    uploads to GitHub (**hochladen)
+├── .cursor/rules/                     project rules (versioning, GitHub sync)
+├── roomos-control-v1.2.zip            package of the earlier version 1.2
+├── test-codec-login.ps1               checks why a codec login fails
+└── matrix-helper.js                   separate touch panel macro (not used by page)
 ```
 
 - **Open the page:** double-click `RoomOS-control-V1.12.020.html` (or drag it into Edge or Chrome).
 - **Everything that changed** is listed in `document store/change log.md`.
-- The Word manual and the zip are earlier deliverables. This README is the up-to-date manual.
+- **Word manual:** `document store/User Manuals/RoomOS-Control-User-Manual-V1.12.020.docx` has the same content as this README, with screenshots of every section. The `User Manuals` folder keeps the last five versions.
+- The zip is an earlier package (version 1.2) and is not updated.
 
 ---
 
@@ -71,11 +72,13 @@ File names follow `RoomOS-control-V<main>.<MM>.<NNN>.html`, for example `RoomOS-
 
 The version is shown as a **bubble next to the page title** and in the `version` meta tag of the page; both always match the file name.
 
-**Saving an update:** run `new-version.ps1` first. It copies the current page to the next version number and moves the previous version into `old version`. Then the new file is edited. Only the current version stays in the root folder.
+**Saving an update:** run `new-version.ps1` first. It copies the current page to the next version number and moves the previous version into `old HTML files`. Then the new file is edited. Only the current version stays in the root folder.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\new-version.ps1
 ```
+
+**The Word manual** is versioned the same way: `RoomOS-Control-User-Manual-V1.12.020.docx` describes page version V1.12.020. When the manual is updated, the new file is saved in `document store/User Manuals` and only the last five versions are kept there.
 
 **Season editions** (for example *Winter V01*) are kept in the `season` folder. They are not counted in the normal versioning and never appear in the root folder.
 
@@ -207,7 +210,7 @@ Sets the main video source with `xCommand Video Input SetMainVideoSource`, at an
 
 1. **Identify by:** *ConnectorId* (the physical connector) or *SourceId* (the logical source). With *SourceId*, **AirPlay** and **Miracast** are offered as well.
 2. **Inputs** (list below the preview): click an input to put it into the next free slot; click it again to remove it. You can also drag an input onto a slot or onto the preview, and drag a filled slot onto another slot to swap them. Up to four inputs can be combined. **Slot 1 is the main picture.** The dot shows whether an input is connected.
-3. **Layout:** *Equal* (same-sized images, at most four), *PIP* (picture in picture, exactly two inputs) or *Prominent* (the first input large, the others smaller). With no layout chosen, the layout is not sent and the codec keeps its current one (the preview then shows Equal). The preview shows the result.
+3. **Layout:** *Not sent* (default: the codec keeps its current layout; the preview then shows Equal), *Equal* (same-sized images, at most four), *PIP* (picture in picture, exactly two inputs) or *Prominent* (the first input large, the others smaller). The preview shows the result.
 4. **PIP position** (lower left, lower right, upper left, upper right) and **PIP size** (Auto, Large) for a composed picture, or *– not sent –* to leave the parameter out. In PIP layout you can also drag the small picture or click a corner of the preview.
 5. The line below shows the command in CLI syntax. **Send command** sends it; **Clear selection** removes all chosen inputs.
 
@@ -354,6 +357,7 @@ The project folder is connected to https://github.com/mthissen-cisco/roomos-cont
 
 - **Make a call:** the flashing lamp during a call is now **red** instead of blue.
 - **README:** this manual was rewritten for the current page and the project (new section names, Login/Logout button, Pop out and Fold buttons, Recent calls, winter edition, folders, versioning and the `**hochladen` upload).
+- **Word manual:** rebuilt from this README with current screenshots and saved as `RoomOS-Control-User-Manual-V1.12.020.docx` in `document store/User Manuals` (the previous manual from 26 November 2026 is kept there as V1.11.000).
 
 **Recent changes** (full list: `document store/change log.md`)
 

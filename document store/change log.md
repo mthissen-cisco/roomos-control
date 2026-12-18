@@ -1,11 +1,14 @@
 # RoomOS Control – Change log
 
 All changes to the RoomOS Control page (`RoomOS-control-V<main>.<MM>.<NNN>.html`), newest first.
-The current version is in the project folder; all earlier versions are in `old version`.
+The current version is in the project folder; all earlier versions are in `old HTML files`.
 
 Season editions (separate from this numbering) are in the `season` folder: `RoomOS-control-Winter-V01.html` (winter theme with a snowfall toggle in Start here, based on V1.12.020).
 
 ## Documents – 18.12.2026
+- **Folder renamed:** `old version` → **`old HTML files`** (earlier HTML versions of the page). `new-version.ps1`, the versioning rule and the README were updated to the new name.
+- **Old HTML files limited to 5:** only the 5 newest versions are kept (V1.12.015 to V1.12.019). The 16 older files were deleted (V1.12.000 to V1.12.014, including the old light page). They can still be restored from the GitHub history.
+- **Word manual updated and versioned:** `RoomOS-Control-User-Manual.docx` (outdated, 26.11.2026) was rebuilt from the README with new screenshots of every section and saved as **`RoomOS-Control-User-Manual-V1.12.020.docx`** in the new folder **`document store\User Manuals`**. The old manual is kept there as `RoomOS-Control-User-Manual-V1.11.000.docx` (saved in November). The folder keeps the last five versions; it holds two so far, because no older manual versions exist.
 - **README.md was rewritten completely** for V1.12.020 (it was still the manual of version 1.3 from 26.11.2026): new section names and buttons, Login / Logout, Pop out and Fold / Unfold, Recent calls, the new Video Input Source, Selfview presets, project folders, versioning, winter edition, the `**hochladen` upload, updated troubleshooting, and a "Latest update" section with the page version and date.
 - The user manual was renamed from `USER-MANUAL.md` (in `document store`) to **`README.md`** and moved to the root of the project folder.
 

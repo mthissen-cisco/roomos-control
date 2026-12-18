@@ -5,6 +5,9 @@ The current version is in the project folder; all earlier versions are in `old v
 
 Season editions (separate from this numbering) are in the `season` folder: `RoomOS-control-Winter-V01.html` (winter theme with a snowfall toggle in Start here, based on V1.12.020).
 
+## Documents – 18.12.2026
+- The user manual was renamed from `USER-MANUAL.md` (in `document store`) to **`README.md`** and moved to the root of the project folder.
+
 ## V1.12.020 – 18.12.2026
 - **Make a call → in-call indicator:** the flashing lamp during a call is now red instead of blue.
 

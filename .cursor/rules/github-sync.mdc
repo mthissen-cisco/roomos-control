@@ -1,0 +1,30 @@
+---
+description: Trigger "**hochladen" uploads / syncs this project folder to the GitHub repository mthissen-cisco/roomos-control
+alwaysApply: true
+---
+
+# GitHub sync trigger: `**hochladen`
+
+When the user's message contains the trigger **`**hochladen`** (any capitalization), upload the current state of this project to GitHub.
+
+- Local folder: `C:\Users\mthissen\OneDrive - Cisco\1 - Avengers\70- Cursor Projects\multi matrix helper`
+- GitHub repository (branch `main`): https://github.com/mthissen-cisco/roomos-control
+
+## What to do
+
+1. Run the script from the project folder (it checks the repository and branch, stops if it finds credentials, commits everything, pushes to `main` and refreshes the separate clone in `C:\Users\mthissen\GitHub\roomos-control`):
+
+   ```powershell
+   cd "C:\Users\mthissen\OneDrive - Cisco\1 - Avengers\70- Cursor Projects\multi matrix helper"
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\sync-github.ps1
+   ```
+
+2. If the auto-review blocks the push to `main`, retry the same push command with the approval request, so the user sees the approval card. The trigger itself is the user's request to upload.
+3. Report briefly: what was uploaded (number of files, commit id) and the repository link. If the script stops because of possible credentials, show the file and line and do not upload.
+
+## Notes
+
+- A text after the trigger is used as the commit message: `**hochladen <text>` → `-Message "<text>"`. Without text, the script writes its own message with the current page version.
+- `**hochladen dry` (or "dry run") only shows what would be uploaded: use `-DryRun`.
+- The `season` folder is uploaded too. Do not upload anything else than this project folder.
+- The repository is public: never put passwords, tokens or keys into the folder.

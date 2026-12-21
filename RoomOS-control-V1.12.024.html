@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoomOS Control</title>
-<meta name="version" content="V1.12.017">
+<meta name="version" content="V1.12.024">
 <script>(()=>{let t;try{t=localStorage.getItem('roomosControl.theme')}catch{}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--acc:#0071e3;--ok:#248a3d;--off:#d1d1d6;--bad:#d70015;--pg:#e8e8ed;--pgt:#86868b;--py:#ffd60a;--pyt:#1d1d1f;--fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.2);--field:#fff;--glass:rgba(245,245,247,.72);--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.05);color-scheme:light}
@@ -181,7 +181,7 @@ th{font-weight:600;color:var(--mute);font-size:13px}
 #coSub{margin-bottom:16px}
 .csub{margin-top:12px;padding:10px 12px;background:var(--card)}
 #callInfo{font-size:14px;color:var(--ink)}
-.sess.call.on .sessDot::before,.sess.call.on .sessDot::after{color:#4da3ff}
+.sess.call.on .sessDot::before,.sess.call.on .sessDot::after{color:#ff453a}
 #loginForm .status{margin-top:12px}
 #maint.pinned{position:sticky;top:8px;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .cobtns button.cur{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -258,6 +258,10 @@ section.folded .foldHead{margin:0}
 .seg button:last-child{border-right:0}
 .seg button.cur{background:var(--acc);color:#fff}
 .svctl select:disabled{opacity:.45}
+.svctl .pipsz{display:flex;gap:8px}
+.svctl .pipsz button{flex:1;background:#1c1c1e;color:#fff;border:1px solid #3a3a3c;border-radius:10px;font-weight:600}
+.svctl .pipsz button.cur{background:var(--acc);border-color:var(--acc);color:#fff}
+.svctl .pipsz button:disabled{opacity:.45}
 #viLayout{display:flex}
 #viLayout button{flex:1 1 auto;white-space:nowrap;padding-left:8px;padding-right:8px}
 .stscreen{position:relative;aspect-ratio:16/9;border:8px solid var(--off);border-radius:12px;background:#10161d;padding:6px;display:grid;gap:6px}
@@ -329,6 +333,11 @@ h1 .ver{margin-left:0}
 #themeTg[aria-checked="true"]{background:var(--acc)}
 /* Apple-style design layer */
 .loginHead>.sess{margin-left:auto}
+.foldHead>.foldBtn,.foldHead>.popBtn{order:2;padding:6px 14px;font-size:14px}
+.foldHead>.foldBtn{min-width:84px}
+.foldHead>.popBtn{margin-left:auto}
+.foldHead:has(>.sess)>.popBtn,.foldHead:has(>.xmcount)>.popBtn{margin-left:0}
+.popNote{margin:4px 0 0}
 #connect{margin-left:auto;min-width:96px;background:var(--ok);color:#fff}
 #connect:hover{background:color-mix(in srgb,var(--ok) 88%,#000)}
 #connect.out{background:var(--bad)}
@@ -352,6 +361,9 @@ button:active:not(:disabled){transform:scale(.97)}
 .pwEye:active:not(:disabled){transform:translateY(-50%) scale(.9)}
 button.pri,.cobtns button.cur,.svroles button.cur,.rolebtns button.cur,#xmFloat[aria-pressed="true"]{background:var(--acc);border-color:transparent;color:#fff}
 button.pri:hover{background:color-mix(in srgb,var(--acc) 88%,#000)}
+/* Section header buttons: "Fold" (section open) and "Bring back" (section in its own window) are blue; "Unfold" and "Pop out" keep the normal grey */
+.foldHead>.foldBtn[aria-expanded="true"]:not(:disabled),.foldHead>.popBtn[data-out="1"]{background:var(--acc);border-color:transparent;color:#fff}
+.foldHead>.foldBtn[aria-expanded="true"]:not(:disabled):hover,.foldHead>.popBtn[data-out="1"]:hover{background:color-mix(in srgb,var(--acc) 88%,#000)}
 button.bad{background:var(--bad);border-color:transparent}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
 .tg{width:51px;height:31px;border-radius:16px;border:0;background:var(--off);transition:background-color .25s ease}
@@ -415,7 +427,7 @@ button.bad{background:var(--bad);border-color:transparent}
 </head>
 <body>
 <main>
-<h1>RoomOS Control <span class="ver" id="appVer" title="Version of this page">V1.12.017</span><span class="themeSw"><span id="themeL" data-theme-pick="light">Light</span><button type="button" class="tg" id="themeTg" role="switch" aria-checked="false" aria-label="Dark theme" title="Switch between light and dark theme"></button><span id="themeD" data-theme-pick="dark">Dark</span></span></h1>
+<h1>RoomOS Control <span class="ver" id="appVer" title="Version of this page">V1.12.024</span><span class="themeSw"><span id="themeL" data-theme-pick="light">Light</span><button type="button" class="tg" id="themeTg" role="switch" aria-checked="false" aria-label="Dark theme" title="Switch between light and dark theme"></button><span id="themeD" data-theme-pick="dark">Dark</span></span></h1>
 
 <section id="maint">
   <h2 class="pinHead">Start here <button type="button" class="tg" id="mtPin" role="switch" aria-checked="false" aria-label="Pin Start here section" title="Pinned: Start here stays at the top while the page scrolls"></button><span class="pinTxt" id="mtPinTxt">Pin</span></h2>
@@ -464,7 +476,7 @@ button.bad{background:var(--bad);border-color:transparent}
 </section>
 
 <section id="login">
-  <h2 class="foldHead">Make a call <span class="sess call" id="callSess" role="status" aria-live="polite"><span class="sessDot"></span><span id="callSessTxt">No call</span></span><button class="tg" id="lgFold" role="switch" aria-checked="true" aria-controls="lgBody" aria-label="Hide Make a call section" title="Fold or unfold this section"></button></h2>
+  <h2 class="foldHead">Make a call <span class="sess call" id="callSess" role="status" aria-live="polite"><span class="sessDot"></span><span id="callSessTxt">No call</span></span><button type="button" class="popBtn" data-pop="login" id="lgFoldPop" title="Open this section in a new browser window">Pop out</button><button type="button" class="foldBtn" id="lgFold" aria-expanded="true" aria-controls="lgBody" title="Fold or unfold this section">Fold</button></h2>
   <div id="lgBody">
     <div class="sub" id="calling">
       <div class="row">
@@ -497,7 +509,7 @@ button.bad{background:var(--bad);border-color:transparent}
 </section>
 
 <section id="xmon">
-  <h2 class="foldHead">xAPI Monitor <button class="tg" id="xmFold" role="switch" aria-checked="true" aria-controls="xmBody" aria-label="Hide xAPI Monitor section" title="Fold or unfold this section"></button>
+  <h2 class="foldHead">xAPI Monitor <button type="button" class="popBtn" data-pop="xmon" id="xmFoldPop" title="Open this section in a new browser window">Pop out</button><button type="button" class="foldBtn" id="xmFold" aria-expanded="true" aria-controls="xmBody" title="Fold or unfold this section">Fold</button>
     <span class="xmcount" id="xmCount">0 entries</span></h2>
   <div id="xmBody">
     <div class="row xmbar xmfilt" aria-label="Show in the monitor">
@@ -510,7 +522,7 @@ button.bad{background:var(--bad);border-color:transparent}
       <button type="button" id="xmPause" aria-pressed="false">Pause</button>
       <button type="button" id="xmClear">Clear</button>
       <button type="button" id="xmCopy">Copy</button>
-      <button type="button" id="xmFloat" aria-pressed="false" title="Float the monitor in a window you can move (drag its title) and resize (drag its lower right corner)">Pop out</button>
+      <button type="button" id="xmFloat" aria-pressed="false" title="Float the monitor in a window you can move (drag its title) and resize (drag its lower right corner)">Float</button>
     </div></div>
     <div class="xlog" id="xLog" role="log" aria-label="xAPI traffic" tabindex="0"><div class="xl xnone">Waiting for xAPI traffic … Connect and change a source, input or output.</div></div>
     <p class="hint">Feedback: everything On shows every change on the codec (touch panel, buttons, cables, calls, volume …). Off: the codec is told to stop sending it and no codec changes are shown. → sent by this page, ← reported by the codec. ✓ answered, ✗ error, with the response time. The password is never shown.</p>
@@ -518,7 +530,7 @@ button.bad{background:var(--bad);border-color:transparent}
 </section>
 
 <section id="io">
-  <h2 class="foldHead">IO Sources <button class="tg" id="ioFold" role="switch" aria-checked="true" aria-controls="ioBody" aria-label="Hide IO Sources section" title="Fold or unfold this section"></button></h2>
+  <h2 class="foldHead">IO Sources <button type="button" class="popBtn" id="ioPop" title="Open this section in a new browser window">Pop out</button><button type="button" class="foldBtn" id="ioFold" aria-expanded="true" aria-controls="ioBody" title="Fold or unfold this section">Fold</button></h2>
   <div class="cols" id="ioBody">
     <div class="sub" id="ioInputs">
       <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px">
@@ -542,18 +554,18 @@ button.bad{background:var(--bad);border-color:transparent}
 </section>
 
 <section id="vis">
-  <h2 class="foldHead">Video Input Source <button class="tg" id="viFold" role="switch" aria-checked="true" aria-controls="viBody" aria-label="Hide Video Input Source section" title="Fold or unfold this section"></button></h2>
+  <h2 class="foldHead">Video Input Source <button type="button" class="popBtn" data-pop="vis" id="viFoldPop" title="Open this section in a new browser window">Pop out</button><button type="button" class="foldBtn" id="viFold" aria-expanded="true" aria-controls="viBody" title="Fold or unfold this section">Fold</button></h2>
   <div id="viBody">
-  <p class="hint" style="margin-top:0">xCommand Video Input SetMainVideoSource: set which input source is the main video source. Combine up to four inputs (PIP uses two). The first slot is the main picture. Nothing is sent until you click Send command.</p>
+  <p class="hint" style="margin-top:0">xCommand Video Input SetMainVideoSource: set which input source is the main video source. Combine up to four inputs (PIP uses two). The first slot is the main picture. Nothing is sent until you click Send command. Exceptions that act immediately: the Selfview button, and Clear selection &amp; reset (it also sets the main video source back to Source 1 on the device).</p>
   <div class="sv" style="margin-top:12px">
     <div class="sub svctl">
       <div><span class="tgl" style="margin:0 0 4px">Identify by</span><div class="seg" id="viBy" role="group" aria-label="Identify the input by"><button type="button" data-viby="ConnectorId">ConnectorId</button><button type="button" data-viby="SourceId">SourceId</button></div></div>
       <p class="hint" id="viByHint" style="margin:0"></p>
+      <div><span class="tgl" style="margin:0 0 4px">Selfview</span><div class="pipsz"><button type="button" id="viSv" data-visv="1" aria-pressed="false" title="Switch the selfview of the device on or off (xCommand Video Selfview Set Mode)">Selfview</button></div></div>
       <div><span class="tgl" style="margin:0 0 4px">Layout</span><div class="seg" id="viLayout" role="group" aria-label="Layout"></div></div>
-      <label>PIP position<select id="viPos" data-visel="pos"><option value="">– not sent –</option><option value="LowerLeft">lower left</option><option value="LowerRight">lower right</option><option value="UpperLeft">upper left</option><option value="UpperRight">upper right</option></select></label>
-      <label>PIP size<select id="viSize" data-visel="size"><option value="">– not sent –</option><option value="Auto">Auto</option><option value="Large">Large</option></select></label>
+      <div id="viSizeBox" hidden><span class="tgl" style="margin:0 0 4px">PIP size</span><div class="pipsz" id="viSize" role="group" aria-label="PIP size"><button type="button" data-visize="Auto" title="PIP size: Auto (default)">Auto</button><button type="button" data-visize="Large" title="PIP size: Large">Large</button></div></div>
       <button type="button" class="pri" id="viSend" disabled>Send command</button>
-      <button type="button" id="viClear">Clear selection</button>
+      <button type="button" id="viClear" title="Clear the selection, reset layout and PIP size, and set the main video source back to Source 1 on the device (xCommand Video Input SetMainVideoSource SourceId: 1)">Clear selection &amp; reset</button>
     </div>
     <div class="svprev">
       <div class="stscreen" id="viScreen"></div>
@@ -572,7 +584,7 @@ button.bad{background:var(--bad);border-color:transparent}
 </section>
 
 <section id="roles">
-  <h2 class="foldHead">Monitor Roles <button class="tg" id="rlFold" role="switch" aria-checked="true" aria-controls="rlDesc rlBody" aria-label="Hide Monitor Roles section" title="Fold or unfold this section"></button></h2>
+  <h2 class="foldHead">Monitor Roles <button type="button" class="popBtn" data-pop="roles" id="rlFoldPop" title="Open this section in a new browser window">Pop out</button><button type="button" class="foldBtn" id="rlFold" aria-expanded="true" aria-controls="rlDesc rlBody" title="Fold or unfold this section">Fold</button></h2>
   <p class="hint" id="rlDesc" style="margin-top:0">Video Monitors defines how many layouts the room uses. The MonitorRole of an output decides which layout is shown on that screen. The same role means the same picture. PresentationOnly and Recorder do not count for Video Monitors. Room Bar supports Auto, Single, Dual and DualPresentationOnly. Codec Pro, Codec EQ and Room Kit EQ also support Triple and TriplePresentationOnly. Drag a source from Sources onto the picture area of a monitor to route it there (on touch screens: tap the source, then tap the monitor). Click a role directly on the monitor to set it.</p>
   <div id="rlBody">
   <div class="sub stack" id="wall"><p class="hint">No data yet.</p></div>
@@ -584,7 +596,7 @@ button.bad{background:var(--bad);border-color:transparent}
 </section>
 
 <section id="stream" hidden>
-  <h2 class="foldHead">InCall Video Out Stream <button class="tg" id="stFold" role="switch" aria-checked="false" aria-controls="stBody" aria-label="Show InCall Video Out Stream section" title="Fold or unfold this section"></button></h2>
+  <h2 class="foldHead">InCall Video Out Stream <button type="button" class="popBtn" data-pop="stream" id="stFoldPop" title="Open this section in a new browser window">Pop out</button><button type="button" class="foldBtn" id="stFold" aria-expanded="false" aria-controls="stBody" title="Fold or unfold this section">Unfold</button></h2>
   <div id="stBody" hidden>
   <p class="hint" style="margin-top:0">The main video that is sent to the far end in a call. Combine up to four sources (PIP uses two). The first slot is the main picture.</p>
   <div class="sv" style="margin-top:12px">
@@ -611,7 +623,7 @@ button.bad{background:var(--bad);border-color:transparent}
 </section>
 
 <section id="camera">
-  <h2 class="foldHead">Camera Control <button class="tg" id="camFold" role="switch" aria-checked="true" aria-controls="coSub cams" aria-label="Hide Camera Control section" title="Fold or unfold this section"></button></h2>
+  <h2 class="foldHead">Camera Control <button type="button" class="popBtn" data-pop="camera" id="camFoldPop" title="Open this section in a new browser window">Pop out</button><button type="button" class="foldBtn" id="camFold" aria-expanded="true" aria-controls="coSub cams" title="Fold or unfold this section">Fold</button></h2>
   <div class="sub" id="coSub">
     <h3>SpeakerTrack behavior</h3>
     <div class="row cobtns" id="coBtns"><p class="hint">No data yet.</p></div>
@@ -678,7 +690,22 @@ button.bad{background:var(--bad);border-color:transparent}
 </dialog>
 
 <script>
-const $=id=>document.getElementById(id);
+/* listeners added to the document are remembered, so a popped-out section can get the same ones in its own window */
+const DL=[];
+{const addL=document.addEventListener.bind(document);document.addEventListener=(t,f,o)=>{DL.push([t,f,o]);addL(t,f,o)}}
+/* windows that hold a popped-out section: section id -> window. $() also finds elements that live there */
+const POPS={};
+const $=id=>{
+  let e=document.getElementById(id);if(e)return e;
+  for(const k in POPS){const w=POPS[k];if(w&&!w.closed){e=w.document.getElementById(id);if(e)return e}}
+  return null;
+};
+const qsa=sel=>{
+  const r=[...document.querySelectorAll(sel)];
+  for(const k in POPS){const w=POPS[k];if(w&&!w.closed)r.push(...w.document.querySelectorAll(sel))}
+  return r;
+};
+const qs=sel=>qsa(sel)[0]||null;
 const PW_EYE_CLOSED=$('pwEye').innerHTML,PW_EYE_OPEN=PW_EYE_CLOSED.replace(/<svg([^>]*)>[\s\S]*<\/svg>/,'<svg$1><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>');
 function pwShow(on){
   const b=$('pwEye'),t=on?'Hide password':'Show password';
@@ -696,7 +723,7 @@ for(const id of ['themeL','themeD'])$(id).onclick=e=>setTheme(e.currentTarget.da
 setTheme(document.documentElement.dataset.theme);
 const SV_DEFAULT={mode:'On',full:'Off',role:'First',pos:'UpperCenter'};
 const ST_DEFAULT={slots:[],layout:'Equal',pos:'LowerRight',size:'Auto',mute:false};
-const freshState=()=>({inputs:[],outputs:[],cams:[],sources:[],presets:null,calls:[],selfview:{...SV_DEFAULT},stream:{...ST_DEFAULT,slots:[]},share:{on:false,src:0},co:{list:[],active:'',def:'',avail:''},vis:{by:'ConnectorId',ids:[],layout:'',pos:'',size:'',cur:''},mic:''});
+const freshState=()=>({inputs:[],outputs:[],cams:[],sources:[],presets:null,calls:[],selfview:{...SV_DEFAULT},stream:{...ST_DEFAULT,slots:[]},share:{on:false,src:0},co:{list:[],active:'',def:'',avail:''},vis:{by:'ConnectorId',ids:[],layout:'',pos:'',size:'Auto',cur:''},mic:''});
 let cfg=null, state=freshState(), route={}, stPick=0;
 let selPreset=1, storeCamId=0, arm=0, pickSrc=0;
 
@@ -1085,7 +1112,7 @@ async function stMute(on){
 const VI_MAX=4,VI_EXTRA=['AirPlay','Miracast'],VI_LAYOUTS=['','Equal','PIP','Prominent'];
 const VI_GRID=['UpperLeft','','UpperRight','','','','LowerLeft','','LowerRight'];
 const VI_BY={ConnectorId:'Identify the input by the physical connector it is connected to (xStatus Video Input Connector).',SourceId:'Identify the input by its logical source (xStatus Video Input Source). Content via AirPlay or Miracast is available too.'};
-const VI_LAYOUT={'':'Layout is not sent; the codec keeps its current layout. The preview shows Equal.',Equal:'Equal: the input sources are shown in same-sized images. There can be a maximum of four images on screen.',PIP:'PIP: shows one of the input sources as a picture in picture (only available when composing two input sources).',Prominent:'Prominent: the first input source is shown as a large image, and the next input sources are shown as smaller images placed below.'};
+const VI_LAYOUT={'':'Layout is not sent; the codec keeps its current layout. The preview shows Equal.',Equal:'Equal: the input sources are shown in same-sized images. There can be a maximum of four images on screen.',PIP:'PIP: shows one of the input sources as a picture in picture (only available when composing two input sources). Click a corner of the preview or drag the small picture to set the PIP position.',Prominent:'Prominent: the first input source is shown as a large image, and the next input sources are shown as smaller images placed below.'};
 function viItems(){
   const v=state.vis;
   if(v.by==='ConnectorId')return state.inputs.map(i=>({v:i.id,label:i.id+' · '+(i.name||i.type||'Connector'),on:i.on}));
@@ -1095,8 +1122,10 @@ const viItem=x=>viItems().find(i=>String(i.v)===String(x));
 function viParams(){
   const v=state.vis,p={[v.by]:v.ids.length===1?v.ids[0]:v.ids.slice()};
   if(v.layout)p.Layout=v.layout;
-  if(v.pos)p.PIPPosition=v.pos;
-  if(v.size)p.PIPSize=v.size;
+  if(v.layout==='PIP'){
+    if(v.pos)p.PIPPosition=v.pos;
+    p.PIPSize=v.size||'Auto';
+  }
   return p;
 }
 function viProblem(){
@@ -1124,8 +1153,10 @@ function renderVis(){
   for(const b of $('viBy').querySelectorAll('[data-viby]')){const on=b.dataset.viby===v.by;b.classList.toggle('cur',on);b.setAttribute('aria-pressed',on);b.disabled=!cfg}
   $('viByHint').textContent=VI_BY[v.by];
   $('viLayout').innerHTML=VI_LAYOUTS.map(l=>`<button type="button" class="${l===v.layout?'cur':''}" data-vilayout="${l}" aria-pressed="${l===v.layout}" title="${l?'Layout: '+l:'Layout is not sent'}"${cfg?'':' disabled'}>${l||'Not sent'}</button>`).join('');
-  $('viPos').value=v.pos;$('viSize').value=v.size;
-  for(const id of ['viPos','viSize','viClear'])$(id).disabled=!cfg;
+  $('viSizeBox').hidden=!pip;
+  for(const b of $('viSize').querySelectorAll('[data-visize]')){const on=b.dataset.visize===(v.size||'Auto');b.classList.toggle('cur',on);b.setAttribute('aria-pressed',on);b.disabled=!cfg}
+  $('viClear').disabled=!cfg;
+  renderViSv();
 
   $('viIds').innerHTML=!cfg?'<p class="hint">No data yet.</p>':items.map(i=>{
     const at=v.ids.indexOf(i.v),st=i.on===null?'':i.on?'connected':'not connected';
@@ -1164,6 +1195,12 @@ function renderVis(){
   $('viInfo').className='hint';
   $('viInfo').textContent=!cfg?'Connect to a device to see its inputs.':(bad&&v.ids.length?bad+' ':'')+'Current main video source (xStatus Video Input MainVideoSource): '+(v.cur?'Source '+v.cur+(state.sources.some(s=>String(s.id)===String(v.cur))?' · '+srcName(state.sources.find(s=>String(s.id)===String(v.cur))):''):'unknown')+'.';
 }
+async function viSvToggle(){
+  const btn=$('viSv');btn.disabled=true;
+  try{await setSelfview({mode:state.selfview.mode==='On'?'Off':'On'})}
+  catch(err){setStatus('Selfview could not be switched: '+err.message,true)}
+  renderViSv();
+}
 async function viSend(){
   const bad=viProblem();if(bad){setStatus(bad,true);return}
   const v=state.vis,p=viParams(),btn=$('viSend');
@@ -1190,6 +1227,9 @@ $('viBody').addEventListener('click',e=>{
   if(by){if(state.vis.by!==by.dataset.viby){state.vis.by=by.dataset.viby;state.vis.ids=[]}renderVis();return}
   const lay=e.target.closest('[data-vilayout]');
   if(lay){state.vis.layout=lay.dataset.vilayout;renderVis();return}
+  const sz=e.target.closest('[data-visize]');
+  if(sz){state.vis.size=sz.dataset.visize;renderVis();return}
+  if(e.target.closest('[data-visv]')){viSvToggle();return}
   const cl=e.target.closest('[data-viclear]');
   if(cl){state.vis.ids.splice(+cl.dataset.viclear,1);renderVis();return}
   const pz=e.target.closest('[data-vipos]');
@@ -1248,7 +1288,19 @@ $('viBody').addEventListener('drop',e=>{
   }catch(err){setStatus(err.message,true)}
 });
 $('viSend').onclick=viSend;
-$('viClear').onclick=()=>{state.vis.ids=[];renderVis()};
+async function viReset(){
+  const v=state.vis,btn=$('viClear');
+  v.ids=[];v.layout='';v.pos='';v.size='Auto';renderVis();
+  if(!cfg)return;
+  btn.disabled=true;
+  try{
+    await command(['Video','Input','SetMainVideoSource'],{SourceId:1});
+    if(cfg.demo)v.cur=1;
+    setStatus((cfg.demo?'Demo: ':'')+'Selection cleared and reset. Main video source set back to Source 1 (xCommand Video Input SetMainVideoSource SourceId: 1).');
+  }catch(err){setStatus('Selection cleared and reset, but SetMainVideoSource SourceId: 1 failed: '+err.message,true)}
+  renderVis();
+}
+$('viClear').onclick=viReset;
 renderVis();
 
 /* ---- Selfview ---- */
@@ -1350,7 +1402,7 @@ function renderCamOpt(){
 async function coSet(v,reset){
   if(!cfg){setStatus('Please connect first.',true);return}
   if(!state.co.list.includes(v)){setStatus(`Camera behavior ${v} is not available on this device.`,true);return}
-  const all=[...document.querySelectorAll('#coBtns button,#coReset')];all.forEach(b=>b.disabled=true);
+  const all=qsa('#coBtns button,#coReset');all.forEach(b=>b.disabled=true);
   try{
     await command(['Cameras','SpeakerTrack','Set'],{Behavior:v});
     state.co.active=v;
@@ -1373,6 +1425,12 @@ function renderSvPresets(){
     return `<button type="button" class="pb svpb${selPreset===p?' sel':own?' set':''}" data-svpreset="${p}" title="${esc(title)}" aria-label="${esc(title)}" ${known&&!own?'disabled':''}><b>${p}</b><small>${esc(label)}</small></button>`;
   }).join('');
 }
+function renderViSv(){
+  const b=$('viSv');if(!b)return;
+  const on=state.selfview.mode==='On';
+  b.classList.toggle('cur',on&&!!cfg);b.setAttribute('aria-pressed',on&&!!cfg);b.disabled=!cfg;
+  b.title='Selfview is '+(on?'on':'off')+'. Click to switch it '+(on?'off':'on')+' (xCommand Video Selfview Set Mode).';
+}
 function renderSelfview(){
   const v=state.selfview,on=v.mode==='On',full=v.full==='On';
   $('svMode').setAttribute('aria-checked',on);$('svModeTxt').textContent=v.mode;
@@ -1386,7 +1444,7 @@ function renderSelfview(){
   scr.className='svscreen svrole-'+v.role;
   scr.innerHTML=SV_GRID.map(p=>!p?'<div class="svz na"></div>':
     `<div class="svz" role="button" tabindex="0" data-svpos="${p}" aria-label="${p==='Full'?'Fullscreen':words(p)}" title="${p==='Full'?'Fullscreen':words(p)}">${!full&&p===v.pos?tile:p==='Full'?'Fullscreen':words(p)}</div>`).join('')+(full?tile:'');
-  renderSvPresets();
+  renderSvPresets();renderViSv();
   $('svCmd').textContent='xCommand Video Selfview Set FullscreenMode: '+v.full+' Mode: '+v.mode+' OnMonitorRole: '+v.role+' PIPPosition: '+v.pos;
 }
 async function setSelfview(change){
@@ -1888,7 +1946,7 @@ $('sipAddr').addEventListener('keydown',e=>{
     if(open&&dirSel>=0)dirChoose(dirSel);else{dirClose();dial()}
   }
 });
-$('sipAddr').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('sipAddr'))dirClose()},150));
+$('sipAddr').addEventListener('blur',()=>setTimeout(()=>{if($('sipAddr').ownerDocument.activeElement!==$('sipAddr'))dirClose()},150));
 $('dirList').addEventListener('mousedown',e=>e.preventDefault());
 $('dirList').addEventListener('click',e=>{const o=e.target.closest('[data-dir]');if(o)dirChoose(+o.dataset.dir)});
 function orgName(o,p=''){
@@ -2145,7 +2203,7 @@ document.addEventListener('dragstart',e=>{
 document.addEventListener('dragend',e=>{
   const t=e.target.closest&&e.target.closest('[data-stpick],[data-stchip],[data-stpip]');if(t)t.classList.remove('dragging');
   $('stScreen').classList.remove('drag');
-  document.querySelectorAll('#stream .over').forEach(z=>z.classList.remove('over'));
+  qsa('#stream .over').forEach(z=>z.classList.remove('over'));
 });
 document.addEventListener('dragover',e=>{
   const z=stTarget(e);if(!z||!stAccepts(z,e.dataTransfer.types))return;
@@ -2175,14 +2233,16 @@ document.addEventListener('change',async e=>{
 });
 renderStream();
 
+/* state of a fold control: switch (aria-checked) or button (aria-expanded) */
+const foldOn=b=>b.classList.contains('foldBtn')?b.getAttribute('aria-expanded')==='true':b.getAttribute('aria-checked')==='true';
 function syncFoldAll(){
-  const open=[...document.querySelectorAll('.foldHead .tg')].some(b=>b.getAttribute('aria-checked')==='true'&&!b.closest('section').hidden);
+  const open=[...document.querySelectorAll('.foldHead .tg,.foldHead .foldBtn')].some(b=>foldOn(b)&&!b.disabled&&!b.closest('section').hidden);
   $('foldAll').textContent=open?'Collapse all':'Expand all';
   $('foldAll').title=open?'Fold every section that has a fold switch':'Unfold every section that has a fold switch';
 }
 $('foldAll').onclick=()=>{
   const collapse=$('foldAll').textContent==='Collapse all';
-  document.querySelectorAll(`.foldHead .tg[aria-checked="${collapse}"]`).forEach(b=>b.click());
+  [...document.querySelectorAll('.foldHead .tg,.foldHead .foldBtn')].filter(b=>foldOn(b)===collapse&&!b.disabled).forEach(b=>b.click());
   syncFoldAll();
   setMStatus(collapse?'All sections collapsed.':'All sections expanded.');
 };
@@ -2212,7 +2272,7 @@ function xmFlat(o,pre,out){
   }
   out.push(pre+': '+cliVal(o));return out;
 }
-const xmOn=k=>{const c=document.querySelector(`[data-xmk="${k==='sub'?'cmd':k}"]`);return !c||c.checked};
+const xmOn=k=>{const c=qs(`[data-xmk="${k==='sub'?'cmd':k}"]`);return !c||c.checked};
 function xmAdd(kind,dir,text){
   const log=$('xLog');if(xmPaused||!log||!xmOn(kind))return null;
   const n=log.querySelector('.xnone');if(n)n.remove();
@@ -2238,7 +2298,7 @@ function xmEvent(p){
   for(const [k,v] of Object.entries(p||{}))if(XM_EV[k])for(const line of xmFlat(v,'',[]))xmAdd('ev','in',XM_EV[k]+' '+line);
 }
 function xmCount(){const n=$('xLog').querySelectorAll('.xl:not(.xnone)').length;$('xmCount').textContent=n+(n===1?' entry':' entries')}
-function xmFilters(){for(const c of document.querySelectorAll('[data-xmk]'))$('xLog').classList.toggle('hide-'+c.dataset.xmk,!c.checked)}
+function xmFilters(){for(const c of qsa('[data-xmk]'))$('xLog').classList.toggle('hide-'+c.dataset.xmk,!c.checked)}
 document.querySelectorAll('[data-xmk]').forEach(c=>c.addEventListener('change',xmFilters));
 xmFilters();
 $('xmPause').onclick=()=>{
@@ -2315,7 +2375,7 @@ function xfReset(){for(const k of XF_PROPS)$('xmon').style[k]=''}
 $('xmFloat').onclick=()=>{
   const on=!xfOn();
   $('xmon').classList.toggle('xfloat',on);
-  $('xmFloat').setAttribute('aria-pressed',on);$('xmFloat').textContent=on?'Dock':'Pop out';
+  $('xmFloat').setAttribute('aria-pressed',on);$('xmFloat').textContent=on?'Dock':'Float';
   xmHead.title=on?'Drag to move the window. Double-click to put it back in the lower right corner.':'';
   xfReset();
   if(on){xfPlace();if($('xmBody').hidden)$('xmFold').click()}
@@ -2359,16 +2419,19 @@ $('mtPin').onclick=()=>{
   setMStatus(on?'Start here pinned: it stays at the top while the page scrolls.':'Start here unpinned: it scrolls with the page.');
 };
 try{setPin(localStorage.getItem(PIN_KEY)==='1')}catch{setPin(false)}
+const FOLDREG={};
 function initFold(btn,bodies,sec,name){
+  FOLDREG[sec]={btn,bodies:[].concat(bodies),name};
   try{localStorage.removeItem('roomosControl.'+sec+'Open')}catch{}
   const set=open=>{
-    $(btn).setAttribute('aria-checked',open);
+    const fb=$(btn);
+    if(fb.classList.contains('foldBtn')){fb.setAttribute('aria-expanded',open);fb.textContent=open?'Fold':'Unfold'}else fb.setAttribute('aria-checked',open);
     $(btn).setAttribute('aria-label',(open?'Hide ':'Show ')+name+' section');
     for(const b of [].concat(bodies))$(b).hidden=!open;
     $(sec).classList.toggle('folded',!open);
     syncFoldAll();
   };
-  $(btn).onclick=()=>set($(btn).getAttribute('aria-checked')!=='true');
+  $(btn).onclick=()=>set(!foldOn($(btn)));
   set(false);
 }
 initFold('stFold','stBody','stream','InCall Video Out Stream');
@@ -2410,7 +2473,7 @@ if(window.ResizeObserver)new ResizeObserver(()=>{if(svDlg.open&&svPos)svPlace(sv
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&svDlg.open&&svDlg.contains(document.activeElement)&&!document.querySelector('dialog:modal'))svDlg.close()});
 initFold('lgFold','lgBody','login','Make a call');
 initFold('ioFold','ioBody','io','IO Sources');
-/* ---- IO Sources: unfolding it also opens it in a separate browser window (live copy, same login) ---- */
+/* ---- IO Sources: the Pop out button opens it in a separate browser window (live copy, same login) ---- */
 var ioWin=null,ioT=0;
 const ioBodyEl=$('ioBody');
 function ioPopHtml(){
@@ -2434,13 +2497,64 @@ function ioOpen(){
 }
 function ioClose(){if(ioWin&&!ioWin.closed)ioWin.close();ioWin=null}
 new MutationObserver(()=>{clearTimeout(ioT);ioT=setTimeout(ioSync,30)}).observe(ioBodyEl,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-checked','selected']});
-new MutationObserver(()=>{if(ioWin&&!ioWin.closed)ioWin.document.documentElement.dataset.theme=document.documentElement.dataset.theme}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-$('ioFold').addEventListener('click',e=>{
-  const on=$('ioFold').getAttribute('aria-checked')==='true';
-  if(on&&e.isTrusted)ioOpen();else if(!on)ioClose();
-});
-$('ioFold').title='Fold or unfold this section. Unfolding also opens it in a new browser window.';
+new MutationObserver(()=>{for(const w of [ioWin,...Object.values(POPS)])if(w&&!w.closed)w.document.documentElement.dataset.theme=document.documentElement.dataset.theme}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+$('ioPop').onclick=ioOpen;
 addEventListener('pagehide',ioClose);
+/* ---- Pop out: the content of a section moves into its own browser window (same page, same login) ---- */
+const POPSTATE={};
+const popLabel={};
+function popHtml(sec,name){
+  const css=[...document.querySelectorAll('style')].map(s=>s.outerHTML).join('\n');
+  return '<!DOCTYPE html><html lang="en" data-theme="'+document.documentElement.dataset.theme+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+name+' - RoomOS Control</title>'+css+'<style>main{padding-top:16px}#xmFloat{display:none}</style></head><body><main><section id="'+sec+'"><h2 class="foldHead">'+name+'</h2></section></main></body></html>';
+}
+function popBtnSync(sec){
+  const b=document.querySelector('.popBtn[data-pop="'+sec+'"]');if(!b)return;
+  const out=!!POPS[sec];
+  b.textContent=out?'Bring back':'Pop out';
+  if(out)b.dataset.out='1';else delete b.dataset.out;
+  b.title=out?'Bring this section back into this window':'Open this section in a new browser window';
+}
+function popOut(sec){
+  const R=FOLDREG[sec],old=POPS[sec];
+  if(!R)return;
+  if(old&&!old.closed){old.focus();return}
+  if(sec==='xmon'&&$('xmon').classList.contains('xfloat'))$('xmFloat').click();
+  const w=window.open('','roomosControl_'+sec,'popup=yes,width=1000,height=720');
+  if(!w){setMStatus('The browser blocked the new window. Please allow pop-ups for this page.',true);return}
+  const fb=$(R.btn),wasOpen=foldOn(fb);
+  if(!wasOpen)fb.click();
+  const nodes=R.bodies.map(id=>$(id));
+  w.document.open();w.document.write(popHtml(sec,R.name));w.document.close();
+  const host=w.document.getElementById(sec);
+  const note=document.createElement('p');
+  note.className='hint popNote';
+  note.textContent=R.name+' is open in a separate window. Close that window or press Bring back to return it here.';
+  $(sec).querySelector('h2').after(note);
+  for(const n of nodes)host.appendChild(n);
+  POPS[sec]=w;POPSTATE[sec]={wasOpen,nodes,note};
+  for(const [t,f,o] of DL)w.document.addEventListener(t,f,o);
+  w.addEventListener('pagehide',()=>popBack(sec,w));
+  fb.disabled=true;popBtnSync(sec);syncFoldAll();
+  try{w.focus()}catch{}
+}
+function popBack(sec,w){
+  const S=POPSTATE[sec];
+  if(!S||POPS[sec]!==w)return;
+  const R=FOLDREG[sec];
+  for(const n of S.nodes)S.note.before(n);
+  S.note.remove();
+  delete POPS[sec];delete POPSTATE[sec];
+  const fb=$(R.btn);fb.disabled=false;
+  if(!S.wasOpen&&foldOn(fb))fb.click();
+  popBtnSync(sec);syncFoldAll();
+}
+document.querySelectorAll('.popBtn[data-pop]').forEach(b=>{
+  b.onclick=()=>{
+    const sec=b.dataset.pop,w=POPS[sec];
+    if(w&&!w.closed){popBack(sec,w);try{w.close()}catch{}}else popOut(sec);
+  };
+});
+addEventListener('pagehide',()=>{for(const k of Object.keys(POPS)){try{POPS[k].close()}catch{}}});
 /* ---- Section order: drag the ☰ handle or use arrow keys on it ---- */
 const ORDER_KEY='roomosControl.sectionOrder',SEC_DRAG='application/x-roomos-section';
 const mainEl=document.querySelector('main');
@@ -2523,7 +2637,7 @@ document.addEventListener('dragstart',e=>{
 });
 document.addEventListener('dragend',e=>{
   const t=e.target.closest&&e.target.closest('[data-pick]');if(t)t.classList.remove('dragging');
-  document.querySelectorAll('.pic.over').forEach(p=>p.classList.remove('over'));
+  qsa('.pic.over').forEach(p=>p.classList.remove('over'));
 });
 document.addEventListener('dragover',e=>{
   const z=e.target.closest('[data-screen]');if(!z||!e.dataTransfer.types.includes(DRAG_TYPE))return;

@@ -1,7 +1,7 @@
 ﻿# Saves the current RoomOS Control pages (and .exe, if present) under the next version name:
 #   RoomOS-control-V1.<month>.<counter>.html   e.g. RoomOS-control-V1.12.000.html
 # The counter (000-999) goes up by one on every run; the month is the month of saving.
-# The previous version is moved to the "old HTML files" folder (created if missing).
+# The previous version is moved to the "old HTML files" folder (created if missing); only the 5 newest stay there.
 param([string]$Main = 'V1')
 $ErrorActionPreference = 'Stop'
 
@@ -49,4 +49,9 @@ foreach ($variant in '', '-light') {
   }
 }
 if (-not $made) { throw 'No RoomOS Control page found to version.' }
+# Keep only the 5 newest HTML versions in the archive folder.
+if (Test-Path $arch) {
+  $arc = @(Get-ChildItem -LiteralPath $arch -File -Filter *.html | Where-Object { $_.Name -match $rx } | Sort-Object { [int]([regex]::Match($_.Name, $rx).Groups[3].Value) } -Descending)
+  if ($arc.Count -gt 5) { $arc | Select-Object -Skip 5 | ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force; "  removed from archive (limit 5): $($_.Name)" } }
+}
 "Version $ver saved:"; $made | ForEach-Object { "  $_" }

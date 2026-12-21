@@ -1,11 +1,11 @@
-﻿# RoomOS Control
+# RoomOS Control
 
 RoomOS Control is a single web page for operating a Cisco RoomOS codec (Room Bar, Room Kit, Codec Pro, Codec EQ, Desk Pro …) directly from your browser. It talks to the codec through the xAPI over a secure WebSocket connection. No installation and no server are needed: you open one HTML file.
 
 | | |
 |---|---|
-| **Current version** | **V1.12.020** (`RoomOS-control-V1.12.020.html`) |
-| **Latest update** | **18 December 2026** – the in-call lamp in *Make a call* now flashes red instead of blue (details in [Latest update](#latest-update)) |
+| **Current version** | **V1.12.024** (`RoomOS-control-V1.12.024.html`) |
+| **Latest update** | **21 December 2026** – *Video Input Source*: new **Selfview** button that switches the selfview of the device on and off (details in [Latest update](#latest-update)) |
 | **Season edition** | Winter V01 (`season/RoomOS-control-Winter-V01.html`), based on V1.12.020 |
 | **Owner** | mthissen |
 | **GitHub** | https://github.com/mthissen-cisco/roomos-control |
@@ -40,8 +40,8 @@ RoomOS Control is a single web page for operating a Cisco RoomOS codec (Room Bar
 ```
 multi matrix helper
 ├── README.md                          this file (user manual)
-├── RoomOS-control-V1.12.020.html      the current page (only version in the root)
-├── old HTML files/                    earlier versions of the page (HTML)
+├── RoomOS-control-V1.12.024.html      the current page (only version in the root)
+├── old HTML files/                    the 5 newest earlier versions of the page
 ├── document store/
 │   ├── change log.md                  every change, version by version
 │   └── User Manuals/                  the last 5 versions of the Word manual
@@ -55,16 +55,16 @@ multi matrix helper
 └── matrix-helper.js                   separate touch panel macro (not used by page)
 ```
 
-- **Open the page:** double-click `RoomOS-control-V1.12.020.html` (or drag it into Edge or Chrome).
+- **Open the page:** double-click `RoomOS-control-V1.12.024.html` (or drag it into Edge or Chrome).
 - **Everything that changed** is listed in `document store/change log.md`.
-- **Word manual:** `document store/User Manuals/RoomOS-Control-User-Manual-V1.12.020.docx` has the same content as this README, with screenshots of every section. The `User Manuals` folder keeps the last five versions.
+- **Word manual:** `document store/User Manuals/RoomOS-Control-User-Manual-V1.12.024.docx` has the same content as this README, with screenshots of every section. The `User Manuals` folder keeps the last five versions.
 - The zip is an earlier package (version 1.2) and is not updated.
 
 ---
 
 ## 2. Versioning and saving updates
 
-File names follow `RoomOS-control-V<main>.<MM>.<NNN>.html`, for example `RoomOS-control-V1.12.020.html`:
+File names follow `RoomOS-control-V<main>.<MM>.<NNN>.html`, for example `RoomOS-control-V1.12.024.html`:
 
 - **V1** – main version.
 - **MM** – month in which the file was saved (12 = December).
@@ -78,7 +78,7 @@ The version is shown as a **bubble next to the page title** and in the `version`
 powershell -NoProfile -ExecutionPolicy Bypass -File .\new-version.ps1
 ```
 
-**The Word manual** is versioned the same way: `RoomOS-Control-User-Manual-V1.12.020.docx` describes page version V1.12.020. When the manual is updated, the new file is saved in `document store/User Manuals` and only the last five versions are kept there.
+**The Word manual** is versioned the same way: `RoomOS-Control-User-Manual-V1.12.024.docx` describes page version V1.12.024. When the manual is updated, the new file is saved in `document store/User Manuals` and only the last five versions are kept there.
 
 **Season editions** (for example *Winter V01*) are kept in the `season` folder. They are not counted in the normal versioning and never appear in the root folder.
 
@@ -102,10 +102,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\new-version.ps1
 
 - **Sections:** the page is split into sections. The default order is *Start here, Make a call, xAPI Monitor, IO Sources, Video Input Source, Monitor Roles, InCall Video Out Stream* and *Camera Control*. Selfview opens as a popup (see section 13).
 - **All sections start folded** (except *Start here*) every time the page is opened or reloaded. The open/folded state is not remembered.
-- **Fold / Unfold:** the **Fold** / **Unfold** button in a section header hides or shows its content. The label shows what the next click does. *Start here* has no fold button and always stays open.
-- **Pop out:** every section except *Start here* also has a **Pop out** button (see section 14).
+- **Fold / Unfold:** the **Fold** / **Unfold** button in a section header hides or shows its content. The label shows what the next click does. While the section is open, the button reads **Fold** and is **blue**; while it is folded, it reads **Unfold** and has the normal grey colour. *Start here* has no fold button and always stays open.
+- **Pop out:** every section except *Start here* also has a **Pop out** button (see section 14). **Pop out** has the normal grey colour; while the section is in its own window, the button reads **Bring back** and is **blue**.
 - **Reorder:** drag a section by the **☰** handle in front of its title and drop it where you want it. With the keyboard, focus the handle and use ↑ / ↓. Your order is remembered in the browser. **Reset section order** (in *Start here*) restores the default order.
-- **Instant apply:** almost every change (dropdowns, switches, drag and drop) is sent to the codec immediately. There is no separate "Save". Exceptions are marked in the sections below (for example *Video Input Source* waits for **Send command**).
+- **Instant apply:** almost every change (dropdowns, switches, drag and drop) is sent to the codec immediately. There is no separate "Save". Exceptions are marked in the sections below (for example *Video Input Source* waits for **Send command**; **Clear selection & reset** there also sends a command).
 - **Touch screens:** wherever drag and drop is used, you can also tap the item first and then tap the target.
 - **Demo mode:** tick *Demo mode* in the login to try everything without a codec. Nothing is sent; the xAPI Monitor shows the commands as *demo*.
 
@@ -206,13 +206,14 @@ Overview of the codec's inputs and outputs.
 
 ## 9. Video Input Source
 
-Sets the main video source with `xCommand Video Input SetMainVideoSource`, at any time (also outside a call). **Nothing is sent until you click Send command.**
+Sets the main video source with `xCommand Video Input SetMainVideoSource`, at any time (also outside a call). **Nothing is sent until you click Send command.** The exceptions are the **Selfview** button (step 2) and **Clear selection & reset** (step 6), which act immediately.
 
 1. **Identify by:** *ConnectorId* (the physical connector) or *SourceId* (the logical source). With *SourceId*, **AirPlay** and **Miracast** are offered as well.
-2. **Inputs** (list below the preview): click an input to put it into the next free slot; click it again to remove it. You can also drag an input onto a slot or onto the preview, and drag a filled slot onto another slot to swap them. Up to four inputs can be combined. **Slot 1 is the main picture.** The dot shows whether an input is connected.
-3. **Layout:** *Not sent* (default: the codec keeps its current layout; the preview then shows Equal), *Equal* (same-sized images, at most four), *PIP* (picture in picture, exactly two inputs) or *Prominent* (the first input large, the others smaller). The preview shows the result.
-4. **PIP position** (lower left, lower right, upper left, upper right) and **PIP size** (Auto, Large) for a composed picture, or *– not sent –* to leave the parameter out. In PIP layout you can also drag the small picture or click a corner of the preview.
-5. The line below shows the command in CLI syntax. **Send command** sends it; **Clear selection** removes all chosen inputs.
+2. **Selfview:** a button of its own between *Identify by* and *Layout*. Click it to switch the selfview of the connected device on or off straight away (`xCommand Video Selfview Set Mode: On` / `Off`; the other selfview settings stay as they are). The button is **blue** while the selfview is on and black while it is off. It also follows changes made elsewhere, for example in the Selfview popup or on the touch panel.
+3. **Inputs** (list below the preview): click an input to put it into the next free slot; click it again to remove it. You can also drag an input onto a slot or onto the preview, and drag a filled slot onto another slot to swap them. Up to four inputs can be combined. **Slot 1 is the main picture.** The dot shows whether an input is connected.
+4. **Layout:** *Not sent* (default: the codec keeps its current layout; the preview then shows Equal), *Equal* (same-sized images, at most four), *PIP* (picture in picture, exactly two inputs) or *Prominent* (the first input large, the others smaller). The preview shows the result.
+5. **PIP size** (appears when the *PIP* layout is chosen): two buttons, **Auto** (default, blue when active) and **Large**. The chosen button is blue, the other one is black; click the other button to switch. The **PIP position** is set in the preview: click a corner or drag the small picture (default: lower right). PIP size and position are only sent with the *PIP* layout.
+6. The line below shows the command in CLI syntax. **Send command** sends it. **Clear selection & reset** removes all chosen inputs, sets layout and PIP size back to their defaults, and also sets the device back to its original setup: it sends `xCommand Video Input SetMainVideoSource SourceId: 1` straight away (always with SourceId 1, whichever *Identify by* is chosen). The result appears in the status line and in the xAPI Monitor.
 
 The last line shows the current main video source reported by the codec; it also updates when the source is changed elsewhere.
 
@@ -299,7 +300,7 @@ Open it with **Selfview** in the SpeakerTrack behavior box (or in *Make a call* 
 Every section except *Start here* has a **Pop out** button in its header, next to **Fold / Unfold**. Use it to put a section on a second monitor, for example the xAPI Monitor next to Camera Control.
 
 - **Moves the section:** the content moves into a new browser window and stays fully usable there (buttons, drag and drop, camera controls, the xAPI log). It uses the same login, so no second login is needed.
-- **In the main window:** the header stays, with a note that the section is open in a separate window. The button now reads **Bring back**. The **Fold** button is greyed out.
+- **In the main window:** the header stays, with a note that the section is open in a separate window. The button now reads **Bring back** and turns blue. The **Fold** button is greyed out.
 - **Bring back** (or closing the window) returns the content to the page and restores the fold state it had before.
 - The window follows the **Light / Dark** setting.
 - **IO Sources** is different: it opens a *live copy*; the section stays visible in the main window as well.
@@ -343,7 +344,10 @@ The project folder is connected to https://github.com/mthissen-cisco/roomos-cont
 | Open Terminal does nothing | MobaXterm is not installed or not registered for `ssh://` links, or SSH is disabled on the codec. |
 | Device Web GUI shows a certificate warning | Accept the codec certificate (see section 3). |
 | xAPI Monitor stays empty | Check the filters and Pause, and switch **Feedback** on to see codec changes. |
+| Clear selection & reset in Video Input Source reports an error | The selection was cleared, but the device refused `SetMainVideoSource SourceId: 1`; the status line shows the reason. |
 | Send command is greyed out in Video Input Source | No input chosen, or layout *PIP* with more or fewer than two inputs. |
+| PIP size buttons missing in Video Input Source | They appear only when the layout *PIP* is chosen. |
+| Selfview button in Video Input Source is greyed out | You are not logged in. |
 | Pop out does nothing | The browser blocked the new window. Allow pop-ups for the page. |
 | A popped-out section is gone | Press **Bring back** in its header, or close its window. |
 | Section order messed up | *Start here* → **Reset section order**. |
@@ -353,16 +357,41 @@ The project folder is connected to https://github.com/mthissen-cisco/roomos-cont
 
 ## Latest update
 
-**V1.12.020 – 18 December 2026**
+**V1.12.024 – 21 December 2026**
 
-- **Make a call:** the flashing lamp during a call is now **red** instead of blue.
-- **README:** this manual was rewritten for the current page and the project (new section names, Login/Logout button, Pop out and Fold buttons, Recent calls, winter edition, folders, versioning and the `**hochladen` upload).
-- **Word manual:** rebuilt from this README with current screenshots and saved as `RoomOS-Control-User-Manual-V1.12.020.docx` in `document store/User Manuals` (the previous manual from 26 November 2026 is kept there as V1.11.000).
+- **Video Input Source:** the control panel on the left now has three sub-sections: **Identify by**, **Selfview** and **Layout** (with **PIP size** appearing under *Layout* when PIP is chosen).
+  - The new **Selfview** button switches the selfview of the connected device on or off (`xCommand Video Selfview Set Mode`). It is blue while the selfview is on and stays in sync with the Selfview popup.
+- **Word manual:** rebuilt as `RoomOS-Control-User-Manual-V1.12.024.docx` in `document store/User Manuals` (the oldest manual, V1.11.000, was removed to keep five).
+
+**V1.12.023 – 21 December 2026**
+
+- **Section buttons:** the colours now show the state at a glance.
+  - **Fold / Unfold:** **Fold** (section open) is **blue**; **Unfold** (section folded) keeps the normal grey colour.
+  - **Pop out / Bring back:** **Pop out** keeps the normal grey colour; **Bring back** (section is in its own window) is **blue**.
+  - This applies to all sections with these buttons. The greyed-out Fold button of a popped-out section stays grey. IO Sources keeps **Pop out** grey, because its window is only a live copy.
+- **Word manual:** rebuilt as `RoomOS-Control-User-Manual-V1.12.023.docx` in `document store/User Manuals`.
+
+**V1.12.022 – 21 December 2026**
+
+- **Video Input Source:**
+  - **PIP size** is now a pair of buttons, **Auto** (default) and **Large**: the active one is blue, the other black. They only appear with the *PIP* layout.
+  - The **PIP position** dropdown is gone; the position is set in the preview (click a corner or drag the small picture).
+  - **Clear selection** is renamed **Clear selection & reset**: it also sets layout and PIP size back to their defaults.
+- **Older versions:** `old HTML files` keeps only the 5 newest versions; `new-version.ps1` removes older ones automatically.
+- **Word manual:** rebuilt as `RoomOS-Control-User-Manual-V1.12.022.docx` in `document store/User Manuals`.
+
+**V1.12.021 – 21 December 2026**
+
+- **Video Input Source:** the **Clear selection** button also resets the device: it sends `xCommand Video Input SetMainVideoSource SourceId: 1`, which sets the video system back to its original setup.
 
 **Recent changes** (full list: `document store/change log.md`)
 
 | Version | Date | Change |
 |---|---|---|
+| V1.12.024 | 21.12.2026 | Video Input Source: new Selfview button (selfview on / off) |
+| V1.12.023 | 21.12.2026 | Fold and Bring back buttons are blue; Unfold and Pop out keep the normal colour |
+| V1.12.022 | 21.12.2026 | Video Input Source: PIP size buttons Auto / Large, PIP position only in the preview, **Clear selection & reset** |
+| V1.12.021 | 21.12.2026 | Video Input Source: Clear selection also sends `SetMainVideoSource SourceId: 1` |
 | V1.12.020 | 18.12.2026 | Red in-call lamp |
 | V1.12.019 | 17.12.2026 | Pop out and Fold / Unfold buttons for all sections except Start here; xAPI Monitor button renamed **Float** |
 | V1.12.018 | 17.12.2026 | IO Sources: separate Fold / Unfold and Pop out buttons |
@@ -381,4 +410,4 @@ The project folder is connected to https://github.com/mthissen-cisco/roomos-cont
 
 | Owner | Page version | README updated |
 |---|---|---|
-| mthissen | V1.12.020 | 18 December 2026 |
+| mthissen | V1.12.024 | 21 December 2026 |

@@ -5,6 +5,36 @@ The current version is in the project folder; all earlier versions are in `old H
 
 Season editions (separate from this numbering) are in the `season` folder: `RoomOS-control-Winter-V01.html` (winter theme with a snowfall toggle in Start here, based on V1.12.020).
 
+## V1.12.024 – 21.12.2026
+- **Video Input Source → control panel:** new sub-section **Selfview** between **Identify by** and **Layout**, so the panel now has the sub-titles *Identify by*, *Selfview* and *Layout* (and *PIP size* under *Layout* when PIP is chosen, as before).
+  - The **Selfview** button toggles the selfview of the connected device on / off with `xCommand Video Selfview Set Mode: On|Off` (the other selfview settings are kept, the same command the Selfview popup uses).
+  - Blue = selfview on, black = off. The button follows the real state (also changes made in the Selfview popup or on the device) and is disabled until you are logged in. In demo mode nothing is sent.
+- Word manual rebuilt: `RoomOS-Control-User-Manual-V1.12.024.docx`. The oldest manual (V1.11.000) was removed so that `User Manuals` keeps five.
+
+## V1.12.023 – 21.12.2026
+- **Section header buttons: new colour behavior** (all sections with Fold / Unfold and Pop out buttons):
+  - **Fold** (section is open) = blue background; **Unfold** (section is folded) = the normal button colour.
+  - **Bring back** (section is in its own window) = blue background; **Pop out** = the normal button colour.
+  - The disabled Fold button of a popped-out section stays grey. In IO Sources the Pop out button stays grey (its window is a live copy and has no Bring back).
+- Word manual rebuilt: `RoomOS-Control-User-Manual-V1.12.023.docx`. `old HTML files` keeps the 5 newest versions (V1.12.017 removed automatically).
+
+## V1.12.022 – 21.12.2026
+- **Video Input Source → control panel** redesigned as in the mock-up:
+  - **PIP size** is now two buttons, **Auto** and **Large**, instead of a dropdown. The active button is blue, the other one black; a click switches. **Auto** is the default (blue). The buttons are only shown with the **PIP** layout.
+  - The **PIP position** dropdown was removed. The position is set in the preview (click a corner or drag the small picture).
+  - PIP size and position are only sent with the PIP layout (PIPSize is always sent with PIP, default Auto).
+  - **Clear selection** is renamed **Clear selection & reset**. Besides clearing the inputs and sending `SetMainVideoSource SourceId: 1`, it now sets the layout, PIP position and PIP size back to their defaults.
+- **Old HTML files:** `new-version.ps1` now keeps only the 5 newest versions there (it removes older ones automatically). Removed now: V1.12.015 and V1.12.016.
+- Word manual rebuilt: `RoomOS-Control-User-Manual-V1.12.022.docx`.
+
+## V1.12.021 – 21.12.2026
+- **Video Input Source → Clear selection:** the button now also resets the device. Besides clearing the inputs and slots on the screen, it sends `xCommand Video Input SetMainVideoSource SourceId: 1`, which sets the video system back to its original setup.
+  - It always uses SourceId 1, whichever "Identify by" is chosen.
+  - The result is shown in the status line and in the xAPI Monitor. If the device refuses the command, the selection is still cleared and the status line shows the error.
+  - In demo mode nothing is sent. The button stays disabled until you are logged in.
+  - Tooltip of the button and the section's intro text now mention this.
+- Word manual rebuilt for this version: `RoomOS-Control-User-Manual-V1.12.021.docx`.
+
 ## Documents – 18.12.2026
 - **Folder renamed:** `old version` → **`old HTML files`** (earlier HTML versions of the page). `new-version.ps1`, the versioning rule and the README were updated to the new name.
 - **Old HTML files limited to 5:** only the 5 newest versions are kept (V1.12.015 to V1.12.019). The 16 older files were deleted (V1.12.000 to V1.12.014, including the old light page). They can still be restored from the GitHub history.
